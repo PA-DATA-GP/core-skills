@@ -5,7 +5,7 @@ description: "Use before every reply and every action that follows a statement, 
 
 # The California silent "eh"
 
-v0.12, 15 December 2026
+v0.2, 15 December 2026
 
 A Canadian question ends in a spoken "eh". In California the "eh" is silent: the user does not say it, and it is there. The user's words: "it's a lot like a Canadian question that ends with an 'eh' but in California that's silent we don't actually say 'eh' but it's implied to be there."
 

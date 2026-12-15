@@ -5,7 +5,7 @@ description: "Use in every chat, before every reply and every action that rests 
 
 # Do not infer intent
 
-v0.31, 15 December 2026
+v0.4, 15 December 2026
 
 The rule: do not infer intent, and do not read a statement as a hint. The words mean what they say.
 

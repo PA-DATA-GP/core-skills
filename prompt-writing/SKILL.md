@@ -5,7 +5,7 @@ description: "Use when writing a prompt for an AI agent: the prompt that starts 
 
 # Prompt writing
 
-v0.61, 15 December 2026
+v0.7, 15 December 2026
 
 This skill names the standard for a prompt to an AI agent and the rules that follow from it. It cites the standard and does not repeat it.
 
