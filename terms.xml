@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The jargon shared by the people who use these skills (the skill percipuum, section Repository lists).
+     member-strength is a term's starting strength for a member, 0 to 3. A new user starts every term at 0. -->
+<percipua repository="core-skills" field="Working with AI agents" updated="2026-12-13">
+  <term name="OODA loop" member-strength="2">
+    <meaning>Observe, orient, decide, act: the order of the work, from the record to a discussion, to a motion that carries, to the action.</meaning>
+    <source>ooda-loop/SKILL.md</source>
+  </term>
+  <term name="motion" member-strength="2">
+    <meaning>A proposed decision with its action plan, debated and voted in the decide phase; a change is made only when a motion carries.</meaning>
+    <source>ooda-loop/SKILL.md</source>
+  </term>
+  <term name="percipuum" member-strength="0">
+    <meaning>The terms a person and an agent already share, with how strongly each is shared; Peirce's word for what is directly perceived.</meaning>
+    <source>percipuum/SKILL.md</source>
+  </term>
+  <term name="compression" member-strength="1">
+    <meaning>The summary that replaces a long chat's earlier turns, which keeps a note that a skill was loaded but drops the skill's text.</meaning>
+    <source>long-chats/SKILL.md</source>
+  </term>
+  <term name="handoff prompt" member-strength="2">
+    <meaning>The prompt that carries one chat's work to another chat or agent.</meaning>
+    <source>handoff-prompt/SKILL.md</source>
+  </term>
+  <term name="deploy lock" member-strength="2">
+    <meaning>The one entry in the coordination folder that says which chat may deploy now.</meaning>
+    <source>coordination/SKILL.md</source>
+  </term>
+</percipua>
