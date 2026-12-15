@@ -1,11 +1,11 @@
 ---
 name: "handoff-prompt"
-description: "Writes the prompt that carries one chat's work to another chat or agent, such as a continuation of a chat, a task for a coding agent, or a note for another agent. Use whenever the user asks for a prompt, a handoff, or a continuation for a new chat or another agent, even when the word prompt does not appear. It depends on prompt-writing: load that skill too."
+description: "Writes the prompt that carries one chat's work to another chat or agent, such as a continuation of a chat, a task for a coding agent, or a note for another agent. Load prompt-writing with it, and coordination for a note to another chat or agent. Use whenever the user asks for a prompt, a handoff, or a continuation for a new chat or another agent, even when the word prompt does not appear."
 ---
 
 # Handoff prompt
 
-v0.8, 13 December 2026
+v0.9, 15 December 2026
 
 This skill writes the prompt that an AI agent reads to pick up another chat's work. The reader is an AI agent, so the prompt is notes for that agent, not prose for a person.
 

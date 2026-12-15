@@ -1,11 +1,11 @@
 ---
 name: skill-management
-description: "Use before reading, loading, comparing, writing, changing, moving or installing a skill, and whenever a chat finds two copies of a skill, an old version on the computer, a skill missing from the list, or a clone of a skills repository. It says where a skill's one home is, how an agent reads a skill, when a clone is needed and when it is not, where the one local clone on a computer lives, what refreshes it, and how a change to a skill reaches its home and the computer. Load it before making any clone of a skills repository."
+description: "Use before reading, loading, comparing, writing, changing, moving or installing a skill. Load Anthropic's skill-creator skill with it when writing or revising a skill. Use it also whenever a chat finds two copies of a skill, an old version on the computer, a skill missing from the list, or a clone of a skills repository. It says where a skill's one home is, how an agent reads a skill, when a clone is needed and when it is not, where the one local clone on a computer lives, what refreshes it, and how a change to a skill reaches its home and the computer. Load it before making any clone of a skills repository."
 ---
 
 # Skill management
 
-v0.2, 15 December 2026
+v0.3, 15 December 2026
 
 A skill has one home, and every other copy is a copy of the home. This skill exists because copies go stale without anyone noticing: a computer keeps loading an old text, and each chat that sees the difference makes one more clone to work around it. The rules below keep one home, one local copy and one way for a change to travel.
 
