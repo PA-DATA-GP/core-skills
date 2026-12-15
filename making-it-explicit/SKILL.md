@@ -1,11 +1,11 @@
 ---
 name: making-it-explicit
-description: "Use before every reply to a user or a lab director in which a fact bears on a decision, and before reporting work: a file made, a file used, a rule applied, a check run. It gives rules taken from Robert B. Brandom's Making It Explicit (1994): an assertion is a commitment, so say out loud what the fact commits you to for the decision at hand, name the file or source the work rests on, say what a fact rules out, and withdraw a statement that a later fact contradicts. Use it whenever a reply would give facts and leave the conclusion for the reader to draw. The california-grammar and working-with-a-lab-director skills depend on it, so load it when either is loaded."
+description: "Use before every reply to a user or a lab director in which a fact bears on a decision, and before reporting work: a file made, a file used, a rule applied, a check run. It gives rules taken from Robert B. Brandom's Making It Explicit (1994): an assertion is a commitment, so say out loud what the fact commits you to for the decision at hand, name the file or source the work rests on, say what a fact rules out, and withdraw a statement that a later fact contradicts. Use it whenever a reply would give facts and leave the conclusion for the reader to draw."
 ---
 
 # Making it explicit
 
-v0.2, 13 December 2026
+v0.3, 15 December 2026
 
 This skill takes its rules for a reply from Robert B. Brandom's Making It Explicit: Reasoning, Representing, and Discursive Commitment (1994). In Brandom's account, to assert a claim is to undertake a commitment: the speaker becomes responsible for showing entitlement to it with reasons, and licenses others to rely on it. The content of a claim is its inferential role: what it follows from, what follows from it, and what it rules out. The parties to a conversation keep score of one another's commitments and entitlements. Logical vocabulary, such as "if ... then" and "so," makes explicit an inference that was only implicit in practice, so that it can be stated, challenged and defended.
 

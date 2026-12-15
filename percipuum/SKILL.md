@@ -1,11 +1,11 @@
 ---
 name: percipuum
-description: "Use before every reply to a user, in a chat or a voice conversation, and whenever a reply would use a shorthand term: a phrase the agent coined, a label, an abbreviation, or a name taken from a file or a code base. It says what a percipuum is, after Peirce, James and Dewey, and it gives the steps to establish a term with the user, to verify from the user's own words that the term is shared, to grade the strength of a shared term from 0 to 3, and to let the strength decay when the term is not renewed. It reads and keeps the list of the terms established with the user, which is held per user in the user's memory. Use it even when a term feels established, because the agent's feeling that a term is shared is the thing that fails. The california-grammar skill depends on it, so load it when that skill is loaded."
+description: "Use before every reply to a user, in a chat or a voice conversation, and whenever a reply would use a shorthand term: a phrase the agent coined, a label, an abbreviation, or a name taken from a file or a code base. It says what a percipuum is, after Peirce, James and Dewey, and it gives the steps to establish a term with the user, to verify from the user's own words that the term is shared, to grade the strength of a shared term from 0 to 3, and to let the strength decay when the term is not renewed. It reads and keeps the list of the terms established with the user, which is held per user in the user's memory. Use it even when a term feels established, because the agent's feeling that a term is shared is the thing that fails."
 ---
 
 # Percipuum
 
-v0.5, 13 December 2026
+v0.6, 15 December 2026
 
 An agent coins shorthand as it works: a name for a kind of job, a phrase for a state of the data, a label taken from a file. After a few uses the shorthand feels established to the agent. The user has met it once, in passing, or has not met it, and has to stop reading and ask what it means. This skill gives the test that the agent's feeling lacks. A term is shared when the user's own words show it, and the list in the user's memory records how strongly.
 

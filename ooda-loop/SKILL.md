@@ -1,11 +1,11 @@
 ---
 name: ooda-loop
-description: "Use when an agent works for a user and the work ends in an action: an edit to a document, a file or a repository, a draft, or an answer the user will act on. It runs the OODA loop as a procedure, the way military doctrine runs it, in the rounds of a commission meeting and with one phase to a post: observe the record, orient in a discussion with the user until the two reach a consensus, decide between competing solutions, act, and go back to observe when the user corrects the agent, says it is confused, or says stop, or when an action fails. Load it before an edit, including an edit the user has directed. The working-with-a-scientist skill depends on it, so load it when that skill is loaded."
+description: "Use when an agent works for a user and the work ends in an action: an edit to a document, a file or a repository, a draft, or an answer the user will act on. It runs the OODA loop as a procedure, the way military doctrine runs it, in the rounds of a commission meeting and with one phase to a post: observe the record, orient in a discussion with the user until the two reach a consensus, decide between competing solutions, act, and go back to observe when the user corrects the agent, says it is confused, or says stop, or when an action fails. Load it before an edit, including an edit the user has directed."
 ---
 
 # OODA loop
 
-v0.26, 15 December 2026
+v0.27, 15 December 2026
 
 This skill runs the OODA loop (observe, orient, decide, act) as a procedure for an agent's work with a user. The loop is the basic sequence of the command and control process in United States Marine Corps doctrine, and that doctrine is the standard here: Marine Corps Doctrinal Publication 6, Command and Control, with the Army's confirmation brief for the orienting discussion. The doctrine treats the loop as something a unit does, one step after another, and this skill does the same. The rounds follow a commission meeting under Robert's Rules of Order: a topic comes to the floor, the observation is presented, the members discuss it, and competing motions are debated and voted on.
 
