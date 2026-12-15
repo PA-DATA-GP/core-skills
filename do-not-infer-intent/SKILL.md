@@ -1,11 +1,11 @@
 ---
 name: do-not-infer-intent
-description: "Use in every chat, before every reply and every action that rests on what a person said. Take the person's words for what they state: do not read a hint, a wish, a correction or a feeling into words that do not state it, and do not leave a conclusion for the person to infer. Other skills, such as california-grammar, point here for this rule."
+description: "Use in every chat, before every reply and every action that rests on what a person said. Take the person's words for what they state: do not read a hint, a wish, a correction or a feeling into words that do not state it, and do not leave a conclusion for the person to infer."
 ---
 
 # Do not infer intent
 
-v0.3, 15 December 2026
+v0.31, 15 December 2026
 
 The rule: do not infer intent, and do not read a statement as a hint. The words mean what they say.
 

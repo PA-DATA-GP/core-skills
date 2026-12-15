@@ -1,11 +1,11 @@
 ---
 name: prompt-writing
-description: "Use when writing a prompt for an AI agent: the prompt that starts a new chat to carry on work from a long chat, a task for another agent, or instructions an agent will follow. It names Anthropic's prompting guidance as the standard and states what a prompt holds and what it leaves out. The long-chats skill recommends a new chat when a chat goes long, so load this skill when a new chat is recommended."
+description: "Use when writing a prompt for an AI agent: the prompt that starts a new chat to carry on work from a long chat, a task for another agent, or instructions an agent will follow. It names Anthropic's prompting guidance as the standard and states what a prompt holds and what it leaves out. Load this skill when a new chat is recommended."
 ---
 
 # Prompt writing
 
-v0.6, 13 December 2026
+v0.61, 15 December 2026
 
 This skill names the standard for a prompt to an AI agent and the rules that follow from it. It cites the standard and does not repeat it.
 

@@ -1,11 +1,11 @@
 ---
 name: coordination
-description: "Use in every chat or agent that deploys a product, writes a page of a product's wiki, starts a test run, or leaves a note for another chat or agent, and whenever a chat asks what is live or who holds a deploy lock. Chats coordinate through one coordination folder in Google Drive, reached by its link, where each entry's name is the whole entry, so one listing of names reads the record. It holds the deploy lock, State, the Log, Flags, notes between chats, and the rule that a wiki page write is a deploy. It works on its own; a product's own coordination skill or its repository's CLAUDE.md can name a different folder. The doing-product-development and handoff-prompt skills load it."
+description: "Use in every chat or agent that deploys a product, writes a page of a product's wiki, starts a test run, or leaves a note for another chat or agent, and whenever a chat asks what is live or who holds a deploy lock. Chats coordinate through one coordination folder in Google Drive, reached by its link, where each entry's name is the whole entry, so one listing of names reads the record. It holds the deploy lock, State, the Log, Flags, notes between chats, and the rule that a wiki page write is a deploy. It works on its own; a product's own coordination skill or its repository's CLAUDE.md can name a different folder."
 ---
 
 # Coordination
 
-v0.10, 15 December 2026
+v0.11, 15 December 2026
 
 Chats and agents that work on one product coordinate through one folder. Each entry is one object or file, and its name is the whole entry, so a chat reads the record by listing names and opens no file to do it.
 

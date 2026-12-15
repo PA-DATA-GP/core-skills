@@ -1,11 +1,11 @@
 ---
 name: california-silent-eh
-description: "Use before every reply and every action that follows a statement, an idea, a view or a set of options from the user, and above all when the user's message opens with or holds \"let's consider\", \"maybe\", \"I think\", \"I guess\", \"what if\", \"should we\", \"it seems\" or a remark offered beside a request. Such a statement ends in a silent \"eh\": it is a question, and it asks the agent to go and research it. The research is the task; the statement is not the result. Load this skill whenever california-grammar is loaded, and whenever a reply is about to record the user's statement as a fact, a reason, a decision or a term, or to act on it, without research."
+description: "Use before every reply and every action that follows a statement, an idea, a view or a set of options from the user, and above all when the user's message opens with or holds \"let's consider\", \"maybe\", \"I think\", \"I guess\", \"what if\", \"should we\", \"it seems\" or a remark offered beside a request. Such a statement ends in a silent \"eh\": it is a question, and it asks the agent to go and research it. The research is the task; the statement is not the result. Load this skill whenever a reply is about to record the user's statement as a fact, a reason, a decision or a term, or to act on it, without research."
 ---
 
 # The California silent "eh"
 
-v0.11, 15 December 2026
+v0.12, 15 December 2026
 
 A Canadian question ends in a spoken "eh". In California the "eh" is silent: the user does not say it, and it is there. The user's words: "it's a lot like a Canadian question that ends with an 'eh' but in California that's silent we don't actually say 'eh' but it's implied to be there."
 
