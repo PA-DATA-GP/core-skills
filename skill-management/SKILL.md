@@ -5,7 +5,7 @@ description: "Use before reading, loading, comparing, writing, changing, moving 
 
 # Skill management
 
-v0.3, 15 December 2026
+v0.4, 16 December 2026
 
 A skill has one home, and every other copy is a copy of the home. This skill exists because copies go stale without anyone noticing: a computer keeps loading an old text, and each chat that sees the difference makes one more clone to work around it. The rules below keep one home, one local copy and one way for a change to travel.
 
@@ -63,6 +63,15 @@ An agent makes a clone of a skills repository for one purpose: to write to it. R
 5. Report the repository, the commit, the version, and whether the computer's copy now matches.
 
 A change to a skill needs the user's decision. Writing or revising a skill also loads Anthropic's skill-creator skill, which gives the method: keep a skill general, explain why, and test it with prompts.
+
+## Account copies
+
+A skill can also be uploaded to the user's Claude account. An account copy loads in every chat without a clone, in the phone app too, and in chats that cannot reach a private repository. It is still a copy: the home is the repository.
+
+- **Check at the start of a chat.** Read the name and version of each account skill and of the same skill at its home. List every skill whose account version differs from its home's. The versions are the list; no list file is kept.
+- **After every push.** For each changed skill that has an account copy, propose the new SKILL.md on a card, so the user can save it.
+- **A skill with other files.** The card carries SKILL.md only. When a changed skill also holds scripts or reference files, tell the user that its account copy is behind and that its folder has to be uploaded in Settings.
+- **A version for every change.** The check reads only versions, so a change to any file in a skill raises its version.
 
 ## Repairing a clone
 
