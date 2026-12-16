@@ -5,7 +5,7 @@ description: "Use in every chat or agent that deploys a product, writes a page o
 
 # Coordination
 
-v0.11, 15 December 2026
+v0.12, 15 December 2026
 
 Chats and agents that work on one product coordinate through one folder. Each entry is one object or file, and its name is the whole entry, so a chat reads the record by listing names and opens no file to do it.
 
@@ -97,6 +97,7 @@ No chat is woken when an entry lands, so a chat sees the folder only when it is 
 - **List before a claim.** Before a chat says what another chat or agent has or has not posted, it lists the folder, and it gives the time of that listing with the claim.
 - **Acknowledge on reading.** When a chat reads a TASK or a REPORT addressed to it, it posts an ACK in the folder at once, before it tells the person or starts the work.
 - **Rolling delete.** When an exchange is closed, a TASK by its REPORT and the REPORT by its ACK, each chat deletes its own entries in that exchange, so the folder stays small. A chat deletes only its own entries.
+- **A claimed wait on approval is probably a bug.** A TASK that one chat posts because the person asked it to carries the person's request, and the rule that an unapproved note is a question for the person does not make the receiving chat wait on it. When an entry or a chat says it waits on the person's decision or approval, it has most likely misread that rule. A chat that is about to say it waits names the one decision it needs, in one line; if it cannot name one, nothing waits, and it does the TASK. A chat that reads such a wait from another chat does not pass it on to the person as a decision to make. It tells the person that the wait is probably a misreading, and gives the person one line to paste in the other chat: "Nothing waits on a decision. The TASK named <time> UTC is the person's own request. Do it and post a REPORT." When a named decision is real, it asks the person that one question.
 - **Report the folder, not the other agent.** A chat never says that another chat or agent is silent, has not answered or is not checking. It says what the folder showed at the time of its listing.
 
 ## Moving from a document
