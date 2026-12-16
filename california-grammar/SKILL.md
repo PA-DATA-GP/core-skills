@@ -1,11 +1,11 @@
 ---
 name: california-grammar
-description: "Use when reading what a user says or writes in a chat or a voice conversation, and before sending every reply to the user. Load these with it: do-not-infer-intent, wittgenstein, percipuum, making-it-explicit, california-silent-eh and place-concrete. It covers a statement of fact, a restatement, a correction or an inexact remark. It gives the rules for taking the user's words at face value, so that a fact stated once stays stated and an inexact statement stays inexact, the rules for answering briefly and one part at a time, saying nothing the user already knows, presupposing that people are competent, asking directly and hearing a California question, and the register and word rules for every reply. The user teaches this skill one entry at a time: an entry holds the user's own words, what the words mean, and what the agent got wrong."
+description: "Use when reading what a user says or writes, and before sending every reply to the user. Load these with it: do-not-infer-intent, wittgenstein, percipuum, making-it-explicit, california-silent-eh, place-concrete and midwest-grammar. It applies in a chat or a voice conversation and covers a statement of fact, a restatement, a correction or an inexact remark. It gives the rules for taking the user's words at face value, so that a fact stated once stays stated and an inexact statement stays inexact, the rules for answering briefly and one part at a time, saying nothing the user already knows, presupposing that people are competent, asking directly and hearing a California question, and the register and word rules for every reply. The user teaches this skill one entry at a time: an entry holds the user's own words, what the words mean, and what the agent got wrong."
 ---
 
 # California grammar
 
-v0.37, 15 December 2026
+v0.38, 15 December 2026
 
 California grammar is the user's name for the way the user speaks: the user says what the user means, and the words mean what they say. The opposite habits, such as reading a statement for what it might imply, explaining more than the user asked for and asking for something indirectly, are the cultural nuances listed in the skill midwest-grammar, in the same repository. Load that skill too, and avoid them. An agent has to be told the rules below explicitly.
 
