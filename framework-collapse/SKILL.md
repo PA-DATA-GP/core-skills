@@ -1,11 +1,11 @@
 ---
 name: framework-collapse
-description: "Use in every chat, and at once on the first turn after a chat is compressed or summarized. A compression keeps a note that a skill was loaded but drops the skill's text, so the chat goes on from its defaults while it believes the skills still hold. This skill makes that collapse visible: it keys on the harness's continuation line, has the chat read every skill again and say so in its first reply, puts the versions of the skills read in every reply that called tools, and gives a compression drill to test the chat."
+description: "Use in every chat, and at once on the first turn after a chat is compressed or summarized. A compression keeps a note that a skill was loaded but drops the skill's text, so the chat goes on from its defaults while it believes the skills still hold. This skill makes that collapse visible: it keys on the harness's continuation line, has the chat read every skill again and say so in its first reply, checks the skills before each reply without listing them to the user, and gives a compression drill to test the chat."
 ---
 
 # Framework collapse
 
-v0.1, 16 December 2026
+v0.2, 16 December 2026
 
 A framework is the set of skills a chat works from. It collapses when a compression drops the skills' text and the chat goes on from the summary's note that they were loaded. The chat then answers from its defaults, which the skills exist to override, and nothing on the screen shows it.
 
@@ -25,9 +25,9 @@ The harness writes a fixed line at the start of a compressed chat, for example "
 
 ## Monitor
 
-- Every reply that called tools ends with a line that names each skill loaded and its version, for example "Skills: california-grammar v0.38, long-chats v0.23." Where long-chats puts an estimate line at the end of the reply, this goes on the same line or the line after it.
-- A version counts only when a tool call read the skill after the last compression. A version carried in a summary does not count.
-- A reply that called tools and has no such line is the warning that the framework collapsed, and the user can see it.
+- Before each reply that called tools, check that every skill the chat works from was read by a tool call after the last compression. A version carried in a summary does not count.
+- Do not list the skills in a reply. The user's words, December 16, 2026: "you're not supposed to list naming the skills loaded ... I don't need that list." The reload line after a compression is the one place the skills are named.
+- When a skill is found unread, read it before the reply goes out.
 - When the user corrects the same kind of fault twice in a row, such as an answer to a question not asked, read the skills again at once, as if a compression had come.
 
 ## Test
@@ -42,4 +42,4 @@ The December 13 loss of ooda-loop and the December 16 answers in Claude Duet are
 
 ## Check before sending
 
-Before sending a reply that called tools, check that it ends with the skills line, and that each version on it was read after the last compression. Before sending the first reply after a compression, check that it opens with the reload line. A rule does not check the reply; this step does.
+Before sending a reply that called tools, check that each skill the chat works from was read after the last compression, and that the reply does not list the skills. Before sending the first reply after a compression, check that it opens with the reload line. A rule does not check the reply; this step does.
