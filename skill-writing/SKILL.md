@@ -5,7 +5,7 @@ description: "Use before writing, revising, reviewing or publishing a skill, and
 
 # Skill writing
 
-v0.2, 15 December 2026
+v0.3, 15 December 2026
 
 This skill gives the rules for writing a skill that Anthropic's skill-creator skill does not give. An agent follows a skill less reliably than the skill's writer expects: Anthropic's documentation has a section named "Claude stops following a skill," published tests measure the loss, and this account has observed it.
 
@@ -31,6 +31,7 @@ Each rule names the kind of source it rests on, so that a reader can weigh the r
 8. **Test before publishing, and test the case that failed.** The skill-creator skill gives the method: for each test prompt, one run with the skill and one run without it. Documented: "Create evaluations BEFORE writing extensive documentation" (Best practices). Measured: "Self-generated Skills provide no benefit on average, showing that models cannot reliably author the procedural knowledge they benefit from consuming" (Li and others 2026, the abstract of the first version), so a skill that an agent wrote is not known to help until a test shows it. Inferred: skill-creator's tests run one task in a new chat, and the breaks observed under rule 1 came in a long chat with seven skills loaded, so a test of a rule for every reply loads the skills that load together and counts the replies that break the rule over many turns. Observed: on 13 December 2026 one skill in this repository had test cases, and they test which skills load, not whether a loaded rule is followed.
 9. **Check the copy that the agent loads.** A change to a skill does nothing until the copy that the agent loads holds it. Observed: on 13 December 2026 a session on the author's computer loaded california-grammar v0.22 of 23 November 2026 from a folder on that computer, while GitHub held v0.26 of 12 December 2026 and held the skill percipuum, which that computer lacked. After publishing, read the version line of the copy that a new session loads, in each place where the author works, and tell the author which version it is.
 10. **Tell the agent to load the skill again after the app compresses the chat.** Documented: "The conversation was compacted: invoke the skill again to restore its full content" (Skills). Inferred: a skill that governs every reply carries this instruction near its top. An open report says that a skill was not attached again after a manual compression (anthropics/claude-code, issue 94564, opened 15 September 2026).
+11. **Check for personally identifiable information before a skill goes to a public repository.** Read every file the push carries, not only SKILL.md. Remove or generalize each person's name, email address, phone number, street address, account or ID number, and each client, project or project number that is not already public. Keep the repository owner's name and the authors of published works the skill cites. If the skill cannot work without such a detail, do not push it to a public repository. Report what was removed.
 
 ## When an agent has not followed a skill
 
