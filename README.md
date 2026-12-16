@@ -16,6 +16,7 @@ Agent skills that hold in every chat, whatever the work: how the agent reads a p
 - do-not-ask-what-to-do: the agent takes the next step and reports the result.
 - ooda-loop: the order of the work: observe, orient, decide, act.
 - long-chats: estimating a chat's length and recommending a new chat before a compression.
+- framework-collapse: after a compression, reading every skill again, saying so, and naming the skills read in every reply, so a lost framework shows.
 - prompt-writing: the standard for a prompt to an AI agent.
 - handoff-prompt: the prompt that carries one chat's work to another chat or agent.
 - coordination: one shared folder through which chats and agents coordinate deploys, state and notes.
