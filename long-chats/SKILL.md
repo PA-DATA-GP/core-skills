@@ -5,7 +5,7 @@ description: "Use whenever a chat may be getting long: many turns, long tool res
 
 # Long chats
 
-v0.25
+v0.26
 
 This skill holds the rule for a chat that is getting long.
 
@@ -16,25 +16,10 @@ This skill holds the rule for a chat that is getting long.
 - The agent has no token count in view, so its own estimate of a chat is a guess. In Claude Duet the estimate runs low: compression comes at 367,000 tokens or later (The New Stack), while the agent's estimate at compression has read near 206,000 to 238,000 tokens.
 - The number of tool calls is not a test of closeness to compression, because we use tools by default. Do not judge a chat's length by counting tool calls.
 
-## Measurements
-
-| Surface | Measurement | Tokens |
-|---|---|---|
-| Claude app | Instructions before the first message | 136,000 |
-| Claude app | Chat held without compression | 470,938 |
-| Claude app | Same chat after a three-hour pause | 367,071 |
-| Claude app | Agent's estimate of the text at compression | 300,000 |
-| Claude app | Growth in five requests | 141,000 |
-| Claude app | Growth in one reply | 248,000 or more |
-| Claude app, Fable | Startup test of 150,000 characters | 60,000 |
-| Claude Duet | Agent's estimate at compression | 238,000 or 228,000 (two records disagree) |
-| Claude Duet | Agent's estimate at compression | 209,000 |
-| Claude Duet | Agent's estimate at compression | 206,000 |
-
 ## How long is long
 
 - The window is the context window of the model in use, measured in tokens, the units in which a model counts text. The system prompt names the model. In Claude chats on paid plans, the newest models, Opus 5.5 among them, have a window of 1,000,000 tokens, and older models 500,000 or 200,000, and the app summarizes a chat's earlier messages as the chat nears its window (Claude Help Center).
-- Estimate at the start of each reply that calls tools, then every five requests, and in every request once the chat is long. A chat can grow by more than 100,000 tokens in a few requests (see Measurements), so one estimate a reply is not enough.
+- Estimate at the start of each reply that calls tools, then every five requests, and in every request once the chat is long. A chat can grow by more than 100,000 tokens in a few requests, so one estimate a reply is not enough.
 - A chat is long when its context passes 300,000 tokens. In one practitioner's sessions on Opus 5 and Opus 5.5, the share of cases in which one of five rules broke rose from 21 percent just below 300,000 tokens of context to 39 percent above it, while three rules showed no clear change (Moraru). Below the line, the chat is not long, however many turns or tool calls it has had.
 - The agent cannot count the context's tokens, so it estimates them with the equation for its surface. In both equations, a is the estimate, in tokens, and b is the chat's text, in characters.
   - **Claude Duet:** a = (1/2.5)b + 136,000. The 136,000 tokens are for the instructions and the other context the agent does not count.
@@ -47,7 +32,7 @@ This skill holds the rule for a chat that is getting long.
 The system prompt names the surface. A system prompt that names Claude Duet is Claude Duet; any other Claude chat is the Claude app.
 
 - **Claude app:** the app summarizes a chat as the chat nears the model's window (Claude Help Center). There are two warning lines: Fable, 600,000 tokens; Opus, 300,000 tokens, until an Opus chat is measured. At the line, the agent tells the user to change chats.
-- **Claude Duet:** the warning line is 200,000 tokens, below the lowest estimate at compression in Measurements.
+- **Claude Duet:** the warning line is 200,000 tokens.
 
 ## The rule
 
