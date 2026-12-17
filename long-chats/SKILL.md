@@ -5,7 +5,7 @@ description: "Use whenever a chat may be getting long: many turns, long tool res
 
 # Long chats
 
-v0.23, 15 December 2026
+v0.24, 16 December 2026
 
 This skill holds the rule for a chat that is getting long.
 
@@ -33,11 +33,11 @@ This skill holds the rule for a chat that is getting long.
 The system prompt names the surface. A system prompt that names Claude Duet is Claude Duet; any other Claude chat is the Claude app.
 
 - **Claude app:** the app summarizes a chat as the chat nears the model's window (Claude Help Center). A chat of 28 November 2026 held 470,938 tokens without compression. There are two warning lines: Fable, 600,000 tokens; Opus, 300,000 tokens, until an Opus chat is measured. At the line, the agent tells the user to change chats.
-- **Claude Duet:** Claude Duet runs on the Claude Code harness, which compacts a 1M-context model near 367,000 tokens since version 2.1.334 (The New Stack, 4 December 2026). The warning line is 205,000 tokens. On 13 December 2026 one chat compacted when the estimate read 228,000 tokens and another when it read 209,000 tokens, so the estimate runs low against the harness count; the line leaves a 2% buffer below the lower point.
+- **Claude Duet:** Claude Duet runs on the Claude Code harness, which compacts a 1M-context model near 367,000 tokens since version 2.1.334 (The New Stack, 4 December 2026). The warning line is 200,000 tokens. On 13 December 2026 one chat compacted when the estimate read 228,000 tokens and another when it read 209,000 tokens; on 16 December 2026 one compacted when the estimate read about 206,000 tokens. The estimate runs low against the harness count, so the line sits below the lowest point.
 
 ## The rule
 
-- When a chat is long, tell the user at once, in a message the user sees in full. In the middle of a reply, send the message with the tool for messages to the user (SendUserMessage in the Claude app), because the user sees only a summary of the text between tool calls. Give the estimate and its line, for example "This chat is long: the estimate puts it at 210,000 tokens, past the Claude Duet line of 205,000." Recommend a new chat for the next piece of work.
+- When a chat is long, tell the user at once, in a message the user sees in full. In the middle of a reply, send the message with the tool for messages to the user (SendUserMessage in the Claude app), because the user sees only a summary of the text between tool calls. Give the estimate and its line, for example "This chat is long: the estimate puts it at 205,000 tokens, past the Claude Duet line of 200,000." Recommend a new chat for the next piece of work.
 - After that message, give the estimate in one line in each reply.
 - When a chat is long, start no new work. Write the prompt that starts the new chat, and give it to the user.
 - The estimate is a guess, so when it is unsure whether the chat is long, tell the user that it may be long, with the estimate. A warning that comes early costs the user one line; a warning that does not come loses the chat to compression.
