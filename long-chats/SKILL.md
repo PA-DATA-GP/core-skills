@@ -5,7 +5,7 @@ description: "Use whenever a chat may be getting long: many turns, long tool res
 
 # Long chats
 
-v0.28
+v0.29
 
 This skill holds the rule for a chat that is getting long.
 
@@ -34,7 +34,7 @@ a is the estimate, in tokens; b is the chat's text, in characters.
 | Claude app, Fable | a = 0.4b + 60,000 | Startup test of 150,000 characters at 0.4 tokens per character | 600,000 |
 | Claude app, Opus | a = b/2.5 + 136,000 | Plug, copied from Duet until an Opus chat is measured | 300,000 |
 | Claude Code, model with a 1,000,000-token window | a = b/2 + 150,000 | Plug, set high on purpose until a Claude Code session is measured: more tokens per character than the Duet equation, because code and file listings pack more tokens per character, and a larger start for the system prompt, CLAUDE.md, AGENTS.md, tools and skills | 250,000, set well under the 367,000 tokens at which Claude Code was reported to compact these models (The New Stack) |
-| Claude Code, any other model | a = b/2 + 150,000 | Plug, as above | 120,000 |
+| Claude Code, any other model | a = b/2 + 60,000 | Plug: about twice the 33,000 tokens measured before the first prompt of a fresh Claude Code session (Systima, July 2026, in the Claude Code Handbook), which says real setups add more. It is lower than the 150,000 of the row above, because a start above this row's threshold would put every session past the line before its first message | 120,000, set well under the 167,000 tokens at which Claude Code was reported to compact a 200,000-token window (Harness Engineering, chapter 9) |
 
 ## The rule
 
@@ -57,3 +57,5 @@ Before sending a reply that called tools, check that the context was estimated a
 - Anthropic, Claude Help Center, "How large is the context window on paid Claude plans?": https://support.claude.com/en/articles/8606394-how-large-is-the-context-window-on-paid-claude-plans
 - Anthropic, Claude Help Center, "How do usage and length limits work?": https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work
 - The New Stack, on Claude Code 2.1.334 compacting 1M-context models near 367,000 tokens: https://thenewstack.io/claude-code-400k-autocompact/
+- Claude Code Handbook, "Context Engineering", reporting Systima's July 2026 measurement of about 33,000 tokens before the first prompt in Claude Code 2.1.207: https://joeyyu23.github.io/claude-code-handbook/en/book2-advanced/15-context-engineering
+- Harness Engineering: From Claude Code Internals to AI Coding Best Practices, chapter 9, on Claude Code 2.1.88 compacting a 200,000-token window at 167,000 tokens: https://zhanghandong.github.io/harness-engineering-from-cc-to-ai-coding/en/part3/ch09.html
