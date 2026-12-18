@@ -5,7 +5,7 @@ description: "Use whenever a chat may be getting long: many turns, long tool res
 
 # Long chats
 
-v0.27
+v0.28
 
 This skill holds the rule for a chat that is getting long.
 
@@ -20,8 +20,9 @@ This skill holds the rule for a chat that is getting long.
 
 - The window is the context window of the model in use, measured in tokens, the units in which a model counts text. The system prompt names the model. In Claude chats on paid plans, the newest models, Opus 5.5 among them, have a window of 1,000,000 tokens, and older models 500,000 or 200,000, and the app summarizes a chat's earlier messages as the chat nears its window (Claude Help Center).
 - Estimate at the start of each reply that calls tools, then every five requests, and in every request once the chat is long. A chat can grow by more than 100,000 tokens in a few requests, so one estimate a reply is not enough.
-- The agent cannot count the context's tokens, so it estimates them with the equation for its surface and model. The system prompt names both: a system prompt that names Claude Duet is Claude Duet; any other Claude chat is the Claude app.
+- The agent cannot count the context's tokens, so it estimates them with the equation for its surface and model. The system prompt names both: a system prompt that names Claude Duet is Claude Duet; a system prompt that names Claude Code is Claude Code; any other Claude chat is the Claude app.
 - A chat is long when its estimate passes the threshold for its surface and model. Below the threshold, the chat is not long, however many turns or tool calls it has had.
+- In Claude Code, the user can see the session's context use with the /context command. When the user gives that number, use it in place of the estimate.
 
 ## Equations and thresholds
 
@@ -32,6 +33,8 @@ a is the estimate, in tokens; b is the chat's text, in characters.
 | Claude Duet | a = b/2.5 + 136,000 | Instructions measured at 136,000 tokens | 200,000 |
 | Claude app, Fable | a = 0.4b + 60,000 | Startup test of 150,000 characters at 0.4 tokens per character | 600,000 |
 | Claude app, Opus | a = b/2.5 + 136,000 | Plug, copied from Duet until an Opus chat is measured | 300,000 |
+| Claude Code, model with a 1,000,000-token window | a = b/2 + 150,000 | Plug, set high on purpose until a Claude Code session is measured: more tokens per character than the Duet equation, because code and file listings pack more tokens per character, and a larger start for the system prompt, CLAUDE.md, AGENTS.md, tools and skills | 250,000, set well under the 367,000 tokens at which Claude Code was reported to compact these models (The New Stack) |
+| Claude Code, any other model | a = b/2 + 150,000 | Plug, as above | 120,000 |
 
 ## The rule
 
