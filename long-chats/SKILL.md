@@ -5,7 +5,7 @@ description: "Use whenever a chat may be getting long: many turns, long tool res
 
 # Long chats
 
-v0.29
+v0.30
 
 This skill holds the rule for a chat that is getting long.
 
@@ -32,7 +32,7 @@ a is the estimate, in tokens; b is the chat's text, in characters.
 |---|---|---|---|
 | Claude Duet | a = b/2.5 + 136,000 | Instructions measured at 136,000 tokens | 200,000 |
 | Claude app, Fable | a = 0.4b + 60,000 | Startup test of 150,000 characters at 0.4 tokens per character | 600,000 |
-| Claude app, Opus | a = b/2.5 + 136,000 | Plug, copied from Duet until an Opus chat is measured | 300,000 |
+| Claude app, Opus | a = b/2.5 + 136,000 | Plug, copied from Duet until an Opus chat is measured | 500,000 |
 | Claude Code, model with a 1,000,000-token window | a = b/2 + 150,000 | Plug, set high on purpose until a Claude Code session is measured: more tokens per character than the Duet equation, because code and file listings pack more tokens per character, and a larger start for the system prompt, CLAUDE.md, AGENTS.md, tools and skills | 250,000, set well under the 367,000 tokens at which Claude Code was reported to compact these models (The New Stack) |
 | Claude Code, any other model | a = b/2 + 60,000 | Plug: about twice the 33,000 tokens measured before the first prompt of a fresh Claude Code session (Systima, July 2026, in the Claude Code Handbook), which says real setups add more. It is lower than the 150,000 of the row above, because a start above this row's threshold would put every session past the line before its first message | 120,000, set well under the 167,000 tokens at which Claude Code was reported to compact a 200,000-token window (Harness Engineering, chapter 9) |
 
