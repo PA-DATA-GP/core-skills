@@ -2,7 +2,8 @@
 
 Agent skills that hold in every chat, whatever the work: how the agent reads a person's words, how it replies, how it orders the work, and how chats and agents coordinate. Each skill is one folder with a SKILL.md, and each works on its own.
 
-- california-grammar: taking a person's words at face value; register and word rules for every reply.
+- california-grammar: taking a person's words at face value; register and word rules for every reply, and the rules for proposing a change to a document.
+- stanford-engineering-style: how the agent talks, writes and works in every chat.
 - california-silent-eh: a statement, an idea or a view from the person ends in a silent "eh": it asks the agent to research it, and the statement is not the result.
 - do-not-infer-intent: take a person's words for what they state, and state the conclusion instead of leaving it to be inferred.
 - do-not-stop-at-the-first-result: when looking something up, follow the first result to the newest, most direct source before reporting it.
