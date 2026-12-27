@@ -1,13 +1,13 @@
 ---
 name: compensation
-description: "An ontology of compensation. Use whenever a task is given to a person, or a chat asks what compensates a person or whether it is enough to retain the person. It holds the features of compensation, from monetary to gratitude, each with one weight. The weights sum to 1.0, which is also the threshold to retain a person sustainably. Load it before the person is asked, and even when no one mentions pay, because a volunteer, a student, a colleague or a child at home is compensated too."
+description: "An ontology of compensation. Use whenever a task is given to a person, or a chat asks what compensates a person or whether it is enough to retain the person. It holds the features of compensation, from monetary to gratitude, each with one weight. The weights sum to 1.0. Load it before the person is asked, and even when no one mentions pay, because a volunteer, a student, a colleague or a child at home is compensated too."
 ---
 
 # Compensation
 
-v0.12, 26 December 2026
+v0.13, 27 December 2026
 
-This skill is an ontology of compensation. A feature is one thing that compensates a person. The features are distinct: each one stands alone and carries one weight. The weights of all the features sum to 1.0, which is also the threshold to retain a person sustainably.
+This skill is an ontology of compensation. A feature is one thing that compensates a person. The features are distinct: each one stands alone and carries one weight. The weights of all the features sum to 1.0.
 
 ## The ontology
 
@@ -16,7 +16,7 @@ A weight's kind says where the weight comes from. A plug is a figure found onlin
 To measure a person's compensation, take each feature from the record first, such as the agreement, the payroll and mail. When the record does not settle a feature, ask the person its question. A feature with no question lists its instances, so ask which of them the person has.
 
 ```xml
-<ontology name="compensation" version="0.12">
+<ontology name="compensation" version="0.13">
   <feature name="Monetary" weight="0.59" kind="plug">
     <basis>the share of direct pay in the usual job, computed from Maestas and others 2018</basis>
     <instance id="wage"/>
@@ -221,9 +221,17 @@ Score a person on the features that the person values (rule 3). If every feature
 - **Benefits** counts 0.12 when the person has the benefits that the person values. When the person values none, Monetary counts 0.71 in place of 0.59.
 - **The other features** that the person values share 0.29, in proportion to their weights. The person scores the shares of the ones that the person has.
 
-Market pay with every feature that the person values scores 1.0. Under 1.0, name the features that would bring the score to 1.0, but do not name favoritism (rule 5) or a minimum block of work (rule 7). For a person who values only pay, about 1.4 times market pay reaches 1.0. When a person will not do dirty, dangerous or demeaning work at any pay, do not offer it. For unpaid work, leave Monetary and Benefits out, and the threshold is 0.29.
+Market pay with every feature that the person values scores 1.0. Under 1.0, name the features that would bring the score to 1.0, but do not name favoritism (rule 5) or a minimum block of work (rule 7). For a person who values only pay, about 1.4 times market pay reaches 1.0. When a person will not do dirty, dangerous or demeaning work at any pay, do not offer it. For unpaid work, leave Monetary and Benefits out, and the full score is 0.29.
 
 Example: market pay is $100 an hour, and the person is paid $100. The person values gratitude and company social events, has both, and values no benefits. The score is 0.71 + 0.29 = 1.0. A second person at the same pay also wants to avoid dirty, dangerous or demeaning work, and the job is full of it. The three weigh 0.0056, 0.0056 and 0.0150, so the score is 0.71 + 0.29 x 0.0112 / 0.0262 = 0.83. A third person is like the first, but values a pension, which the job does not offer. The score is 0.59 + 0.29 = 0.88, and a pension brings it to 1.0.
+
+## Cutoff definition
+
+The cutoff between stay and leave was guessed at a working value through a review of past employees. The working value is an index score of 0.69. At 0.69 or more, expect the person to stay. Under 0.69, expect the person to leave.
+
+To get the index score, guess from 0 to 1 how much of each feature the person has, multiply each guess by the feature's weight, and add the products for all the features. The score in the section above counts only the features that the person values, so it is not an index score.
+
+The cutoff is pragmatic. A later review can move it, and a change to the weights calls for a new review.
 
 ## Rules
 
@@ -255,7 +263,7 @@ The percents of all the features except Monetary and Benefits sum to 261.15, and
 
 Monetary and Benefits share 0.71. It is computed from what U.S. workers would give up for each working condition, freedom from heavy physical work included, and how many of them have it (Maestas and others 2018). Ten days of paid time off are 0.12 of it, and direct pay is the other 0.59.
 
-When a person who scores 1.0 or more leaves, or a person who scores under 1.0 stays, change the weights, the guesses first.
+When a person at or over the cutoff leaves, or a person under it stays, change the weights, the guesses first.
 
 ## The sources named above
 
