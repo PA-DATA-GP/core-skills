@@ -5,7 +5,7 @@ description: "An ontology of compensation. Use whenever a task is given to a per
 
 # Compensation
 
-v0.10, 26 December 2026
+v0.11, 26 December 2026
 
 This skill is an ontology of compensation. A feature is one thing that compensates a person. The features are distinct: each one stands alone and carries one weight. The weights of all the features sum to 1.0, which is also the threshold to retain a person sustainably.
 
@@ -16,7 +16,7 @@ A weight's kind says where the weight comes from. A plug is a figure found onlin
 To measure a person's compensation, take each feature from the record first, such as the agreement, the payroll and mail. When the record does not settle a feature, ask the person its question. A feature with no question lists its instances, so ask which of them the person has.
 
 ```xml
-<ontology name="compensation" version="0.10">
+<ontology name="compensation" version="0.11">
   <feature name="Monetary" weight="0.59" kind="plug">
     <basis>the share of direct pay in the usual job, computed from Maestas and others 2018</basis>
     <instance id="wage"/>
@@ -265,6 +265,6 @@ When a person who scores 1.0 or more leaves, or a person who scores under 1.0 st
 - Florens Focke, Ernst Maug and Alexandra Niessen-Ruenzi, "The impact of firm prestige on executive compensation." Journal of Financial Economics, volume 123, number 2, 2017, pages 313 to 336, on chief executives who are paid less at admired companies. Read in the abstract on 26 December 2026. https://www.ecgi.global/publications/working-papers/the-impact-of-firm-prestige-on-executive-compensation
 - Dillon Fuchsman, Josh B. McGee and Gema Zamarro, "Teachers' Willingness to Pay for Retirement Benefits: A National Stated Preferences Experiment." EdWorkingPaper 20-313, 2020. Read in search excerpts on 26 December 2026. https://www.edworkingpapers.com/sites/default/files/ai20-313.pdf
 - Board of Governors of the Federal Reserve System, Consumer Credit, G.19, finance rate on 24-month personal loans at commercial banks, 11.90 percent in August 2026. Read in search excerpts on 26 December 2026. https://alfred.stlouisfed.org/series?seid=TERMCBPER24NS
-- Internal Revenue Code, 26 U.S.C. 3111, on the employer's Social Security tax of 6.2 percent and Medicare tax of 1.45 percent. Not read for this skill. https://www.law.cornell.edu/uscode/text/26/3111
+- Internal Revenue Code, 26 U.S.C. 3111, on the employer's Social Security tax of 6.2 percent and Medicare tax of 1.45 percent. Read in summary on 26 December 2026, in the copy at uscode.house.gov. https://www.law.cornell.edu/uscode/text/26/3111
 - Manuela R. Collis and Clémentine Van Effenterre, "Workplace Hostility." IZA Discussion Paper 18302, December 2025, page 18, on 2,048 students, graduates and alumni of a Canadian university who chose between jobs. Read in summary on 26 December 2026. https://docs.iza.org/dp18302.pdf
 - Arindrajit Dube, Suresh Naidu and Adam D. Reich, "Power and Dignity in the Low-Wage Labor Market: Theory and Evidence from Wal-Mart Workers." NBER Working Paper 30441, September 2022. The 6 percent is computed from its Tables A2 and A3, as the step from the lowest to the highest answer on a supervisor's respect. Read in summary on 26 December 2026. https://www.nber.org/papers/w30441
