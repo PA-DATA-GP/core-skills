@@ -1,11 +1,11 @@
 ---
 name: compensation
-description: "An ontology of compensation. Use whenever a task is given to a person, or a chat asks what compensates a person or whether it is enough to retain the person. It holds the features of compensation, from monetary to gratitude, each with one weight. The weights sum to 1.0. It also holds named frames, such as volunteer and secondary employment, each a typical guess for every feature. Load it before the person is asked, and even when no one mentions pay, because a volunteer, a student or a colleague is compensated too."
+description: "An ontology of compensation. Use whenever a task is given to a person, or a chat asks what compensates a person or whether it is enough to retain the person. It holds the features of compensation, from monetary to gratitude, each with one weight. The weights sum to 1.0. It also holds named frames, such as volunteer and secondary employment, each a typical guess for every feature. Load it before the person is asked, and even when no one mentions pay, because a volunteer or a colleague is compensated too."
 ---
 
 # Compensation
 
-v0.29, 27 December 2026
+v0.30, 27 December 2026
 
 This skill is an ontology of compensation. A feature is one thing that compensates a person. The features are distinct: each one stands alone and carries one weight. The weights of all the features sum to 1.0.
 
@@ -16,7 +16,7 @@ A weight's kind says where the weight comes from. A plug is a figure found onlin
 To measure a person's compensation, take each feature from the record first, such as the agreement, the payroll and mail. When the record does not settle a feature, ask the person its question. A feature with no question lists its instances, so ask which of them the person has.
 
 ```xml
-<ontology name="compensation" version="0.29">
+<ontology name="compensation" version="0.30">
   <feature name="Monetary" weight="0.59" kind="plug">
     <basis>the share of direct pay in the usual job, computed from Maestas and others 2018</basis>
     <instance id="wage"/>
@@ -220,56 +220,56 @@ To measure a person's compensation, take each feature from the record first, suc
 
 A frame is a named set of guesses, one for each feature, that is typical of one kind of position. A guess runs from 0, none of the feature, to 1, all of it. The name triggers the whole set, so a job called volunteer work has a guess for every feature before anything else is known. Start a job from the frame with its name, then change each guess that the record or the person settles. A frame can stand in any of the three blocks in the next section.
 
-| Feature | Primary employment | Secondary employment | Academic appointment | Volunteer | Student |
-|---|---|---|---|---|---|
-| Monetary | 1 | 0.2 | 0 | 0 | 0 |
-| Benefits | 1 | 0 | 0 | 0 | 0 |
-| Minimum block of work | 1 | 0 | 0 | 0 | 0 |
-| Company ownership | 0 | 0 | 0 | 0 | 0 |
-| No unpaid overtime | 0.5 | 1 | 0 | 0 | 0 |
-| Avoidance of dirty, dangerous or demeaning work | 1 | 1 | 1 | 1 | 1 |
-| Job security | 0.9 | 0.4 | 0.6 | 0.6 | 0.6 |
-| Respect | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 |
-| Role fit | 0.9 | 0.9 | 0.8 | 0.8 | 0.8 |
-| Debt/trust | 0.2 | 0.2 | 0.2 | 0.2 | 0 |
-| Attention from coworkers | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
-| Steady pay | 1 | 0.1 | 0 | 0 | 0 |
-| Favoritism | 0.1 | 0.1 | 0.1 | 0.1 | 0 |
-| Associated prestige | 0.7 | 0.6 | 0.9 | 0.4 | 0.8 |
-| W-2 payroll taxes covered | 1 | 1 | 0 | 0 | 0 |
-| Larger purpose | 0.8 | 0.8 | 0.8 | 0.8 | 0.5 |
-| Choosing how to work | 0.9 | 0.9 | 0.9 | 0.7 | 0.6 |
-| Remote work | 1 | 0.7 | 1 | 0.5 | 0.3 |
-| SME support | 0.7 | 0.5 | 0.6 | 0.3 | 0.7 |
-| Free schedule | 1 | 0.8 | 1 | 0.7 | 0.5 |
-| Access | 0.7 | 0.6 | 0.8 | 0.8 | 0.6 |
-| Relief | 0.4 | 0.4 | 0.4 | 0.4 | 0.1 |
-| Continuous novelty | 0.6 | 0.6 | 0.7 | 0.5 | 0.8 |
-| On-call bench | 0.2 | 0.3 | 0 | 0.3 | 0 |
-| Gratitude | 0.6 | 0.7 | 0.6 | 0.5 | 0.2 |
-| Learning | 0.5 | 0.3 | 0.6 | 0.5 | 1 |
-| Company social events | 0.4 | 0.4 | 0.5 | 0.8 | 0.7 |
-| Career progression | 0.1 | 0.1 | 0.1 | 0.1 | 0.6 |
-| Steady hours | 1 | 0.1 | 0 | 0 | 0.5 |
-| SME network | 0.7 | 0.6 | 0.8 | 0.5 | 0.6 |
-| Customer base | 0.4 | 0.4 | 0.2 | 0.3 | 0 |
-| Weekly availability | 0.5 | 0.5 | 0.5 | 0.5 | 0.8 |
-| Predictability | 0.4 | 0.4 | 0.3 | 0.6 | 0.9 |
-| Onboarding | 0.3 | 0.3 | 0.2 | 0.2 | 0.6 |
-| Paid work sample | 0.1 | 0.1 | 0 | 0 | 0 |
-| Rare things | 0 | 0 | 0 | 0 | 0 |
-| Fair trade | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 |
-| Task scoping | 0.3 | 0.4 | 0.2 | 0.6 | 0.8 |
-| Clear priorities | 0.4 | 0.4 | 0.3 | 0.5 | 0.6 |
-| Structured feedback | 0.3 | 0.4 | 0.3 | 0.2 | 0.9 |
-| Weekly check-ins | 0.2 | 0.4 | 0.2 | 0.2 | 0.5 |
-| Accountability | 0.4 | 0.4 | 0.3 | 0.5 | 0.7 |
-| Work tools | 0.3 | 0.3 | 0.1 | 0.1 | 0.3 |
-| Software licenses | 0.8 | 0.6 | 0.5 | 0.3 | 0.8 |
-| Unpaid leave on short notice | 0.5 | 1 | 1 | 1 | 0.5 |
-| **Index score of the job alone** | **0.89** | **0.25** | **0.12** | **0.11** | **0.11** |
+| Feature | Primary employment | Secondary employment | Academic appointment | Volunteer |
+|---|---|---|---|---|
+| Monetary | 1 | 0.2 | 0 | 0 |
+| Benefits | 1 | 0 | 0 | 0 |
+| Minimum block of work | 1 | 0 | 0 | 0 |
+| Company ownership | 0 | 0 | 0 | 0 |
+| No unpaid overtime | 0.5 | 1 | 0 | 0 |
+| Avoidance of dirty, dangerous or demeaning work | 1 | 1 | 1 | 1 |
+| Job security | 0.9 | 0.4 | 0.6 | 0.6 |
+| Respect | 0.8 | 0.8 | 0.8 | 0.8 |
+| Role fit | 0.9 | 0.9 | 0.8 | 0.8 |
+| Debt/trust | 0.2 | 0.2 | 0.2 | 0.2 |
+| Attention from coworkers | 0.5 | 0.5 | 0.5 | 0.5 |
+| Steady pay | 1 | 0.1 | 0 | 0 |
+| Favoritism | 0.1 | 0.1 | 0.1 | 0.1 |
+| Associated prestige | 0.7 | 0.6 | 0.9 | 0.4 |
+| W-2 payroll taxes covered | 1 | 1 | 0 | 0 |
+| Larger purpose | 0.8 | 0.8 | 0.8 | 0.8 |
+| Choosing how to work | 0.9 | 0.9 | 0.9 | 0.7 |
+| Remote work | 1 | 0.7 | 1 | 0.5 |
+| SME support | 0.7 | 0.5 | 0.6 | 0.3 |
+| Free schedule | 1 | 0.8 | 1 | 0.7 |
+| Access | 0.7 | 0.6 | 0.8 | 0.8 |
+| Relief | 0.4 | 0.4 | 0.4 | 0.4 |
+| Continuous novelty | 0.6 | 0.6 | 0.7 | 0.5 |
+| On-call bench | 0.2 | 0.3 | 0 | 0.3 |
+| Gratitude | 0.6 | 0.7 | 0.6 | 0.5 |
+| Learning | 0.5 | 0.3 | 0.6 | 0.5 |
+| Company social events | 0.4 | 0.4 | 0.5 | 0.8 |
+| Career progression | 0.1 | 0.1 | 0.1 | 0.1 |
+| Steady hours | 1 | 0.1 | 0 | 0 |
+| SME network | 0.7 | 0.6 | 0.8 | 0.5 |
+| Customer base | 0.4 | 0.4 | 0.2 | 0.3 |
+| Weekly availability | 0.5 | 0.5 | 0.5 | 0.5 |
+| Predictability | 0.4 | 0.4 | 0.3 | 0.6 |
+| Onboarding | 0.3 | 0.3 | 0.2 | 0.2 |
+| Paid work sample | 0.1 | 0.1 | 0 | 0 |
+| Rare things | 0 | 0 | 0 | 0 |
+| Fair trade | 0.3 | 0.3 | 0.3 | 0.3 |
+| Task scoping | 0.3 | 0.4 | 0.2 | 0.6 |
+| Clear priorities | 0.4 | 0.4 | 0.3 | 0.5 |
+| Structured feedback | 0.3 | 0.4 | 0.3 | 0.2 |
+| Weekly check-ins | 0.2 | 0.4 | 0.2 | 0.2 |
+| Accountability | 0.4 | 0.4 | 0.3 | 0.5 |
+| Work tools | 0.3 | 0.3 | 0.1 | 0.1 |
+| Software licenses | 0.8 | 0.6 | 0.5 | 0.3 |
+| Unpaid leave on short notice | 0.5 | 1 | 1 | 1 |
+| **Index score of the job alone** | **0.89** | **0.25** | **0.12** | **0.11** |
 
-All the values are guesses, so improve them as more people are measured. The first four frames are templates from real positions: two full-time jobs, eight second jobs of a few hours a week, the $0 appointments of a university lab, and the officers of a political club. For the jobs, each value is the middle guess. The student frame is guessed from three university students. Primary employment rests on two people who choose where and when they work, so remote work and free schedule are likely too high for most jobs. Learning for a volunteer is raised from 0.3 to 0.5, because learning ranks second among the reasons to volunteer across 48 studies (Chacón and others 2017). Studies also support the volunteer's guesses for respect, gratitude and attention from coworkers: respect and awards go with staying (Boezeman and Ellemers 2007; Walk and others 2019), and social contact matters more to volunteers than to employees (Pearce 1983).
+All the values are guesses, so improve them as more people are measured. The frames are templates from real positions: two full-time jobs, eight second jobs of a few hours a week, the $0 appointments of a university lab, and the officers of a political club. For the jobs, each value is the middle guess. Primary employment rests on two people who choose where and when they work, so remote work and free schedule are likely too high for most jobs. Learning for a volunteer is raised from 0.3 to 0.5, because learning ranks second among the reasons to volunteer across 48 studies (Chacón and others 2017). Studies also support the volunteer's guesses for respect, gratitude and attention from coworkers: respect and awards go with staying (Boezeman and Ellemers 2007; Walk and others 2019), and social contact matters more to volunteers than to employees (Pearce 1983).
 
 ## The score
 
