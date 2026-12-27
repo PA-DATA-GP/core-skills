@@ -5,7 +5,7 @@ description: "An ontology of compensation. Use whenever a task is given to a per
 
 # Compensation
 
-v0.23, 27 December 2026
+v0.24, 27 December 2026
 
 This skill is an ontology of compensation. A feature is one thing that compensates a person. The features are distinct: each one stands alone and carries one weight. The weights of all the features sum to 1.0.
 
@@ -16,7 +16,7 @@ A weight's kind says where the weight comes from. A plug is a figure found onlin
 To measure a person's compensation, take each feature from the record first, such as the agreement, the payroll and mail. When the record does not settle a feature, ask the person its question. A feature with no question lists its instances, so ask which of them the person has.
 
 ```xml
-<ontology name="compensation" version="0.23">
+<ontology name="compensation" version="0.24">
   <feature name="Monetary" weight="0.59" kind="plug">
     <basis>the share of direct pay in the usual job, computed from Maestas and others 2018</basis>
     <instance id="wage"/>
@@ -225,6 +225,16 @@ When the score is under the cutoff in the next section, name the features that w
 There is no such thing as unpaid work. The ontology covers all work, with one set of weights and one cutoff. A job that pays $0 is scored like any other job, with a guess of 0 for Monetary. Always score the sum of two jobs, a primary job and a second job: for each feature, add the two guesses and stop at 1. The second job is whatever fills the person's second time, such as a paid job, an academic appointment or volunteer work. When the record does not show a second job, assume one, with a guess of 1 for role fit, choosing how to work and a free schedule, because the person picks it and decides how and when to do it. The total does not show whether the person keeps the second job, because a full-time job can reach the cutoff by itself.
 
 Example: a person works full time at market pay, has all of gratitude and company social events, and has nothing else from the primary job. The second job is not known, so assume one. The index score is 0.59 + 0.0051 + 0.0051 from the primary job and 0.0128 + 0.0071 + 0.0061 from the assumed second job, or 0.63. It is under the cutoff of 0.69, so expect the person to leave. The person values a pension and paid time off. With all of Benefits, the score is 0.75, so expect the person to stay.
+
+Three more examples use the same weights and the same cutoff: paid employment at Palo Alto Data Group (PADG), an academic appointment at Stanford's Workforce Lab, and volunteer work for Silicon Valley Working Blue, a political club. Each job is scored on guesses.
+
+| Kind of work | Primary job | Second job | Index score |
+|---|---|---|---|
+| Paid employment | PADG, one day a week at market pay: 0.29 | assumed: 0.01 | 0.30, so expect the person to leave |
+| Academic appointment | full-time: 0.65 | Workforce Lab, $0: 0.12 | 0.77, so expect the person to stay |
+| Club volunteer | full-time: 0.65 | Working Blue, $0: 0.11 | 0.76, so expect the person to stay |
+
+One day of five counts 0.2 of Monetary and 0.2 of Benefits. The full-time job has all of Monetary, minimum block of work, no unpaid overtime, steady pay, W-2 payroll taxes covered and steady hours, and nothing else. With only an assumed second job it scores 0.68, under the cutoff. With the day at PADG as the second job, the score is 0.80, so expect the person to stay.
 
 ## Cutoff definition
 
