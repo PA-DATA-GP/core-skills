@@ -1,15 +1,15 @@
 ---
 name: compensation
-description: "An ontology of compensation. Use whenever a task is given to a person, or a chat asks what compensates a person or whether it is enough to retain the person. It holds the features of compensation, from monetary to gratitude, each with one weight. The weights sum to 1.0. It also holds named frames, such as volunteer and secondary employment, each with its typical feature values. Load it before the person is asked, and even when no one mentions pay, because a volunteer or a colleague is compensated too."
+description: "An ontology of compensation. Load the skill ontology, in PA-DATA-GP/ontology-skills, with it. Use whenever a task is given to a person, or a chat asks what compensates a person or whether it is enough to retain the person. It holds the features of compensation, from monetary to gratitude, each with one weight. The weights sum to 1.0. It also holds named frames, such as volunteer and secondary employment, each with its typical feature values. Load it before the person is asked, and even when no one mentions pay, because a volunteer or a colleague is compensated too."
 ---
 
 # Compensation
 
-v0.32, 27 December 2026
+v0.33, 27 December 2026
 
-This skill is an ontology of compensation. A feature is one thing that compensates a person. The features are distinct: each one stands alone and carries one weight. The weights of all the features sum to 1.0.
+This skill is an instance of an ontology, the ontology of compensation. The skill ontology, in PA-DATA-GP/ontology-skills, defines the concepts, such as ontology, frame, feature value and feature weight. This skill depends on that skill, so load it too.
 
-A feature weight and a feature value are two different numbers. The feature weight belongs to the ontology: it says how much the feature counts, and it is the same for every frame. The feature value belongs to a frame: it says how much of the feature that frame has, from 0 to 1, and it differs from frame to frame. For example, Learning has one weight, 0.0051, and its value is 0.5 in the volunteer frame and 0.3 in the secondary employment frame. The index score is a third number, for a whole frame: multiply each feature value by its feature weight, and add the products.
+The features here are the things that compensate a person. They are distinct, and their weights sum to 1.0. A feature value here runs from 0, none of the feature, to 1, all of it.
 
 ## The ontology
 
@@ -18,7 +18,7 @@ A weight's kind says where the weight comes from. A plug is a figure found onlin
 To measure a person's feature values, look in the record first, such as the agreement, the payroll and mail. When the record does not settle the value for a feature, ask the person its question. A feature with no question lists its instances, so ask which of them the person has.
 
 ```xml
-<ontology name="compensation" version="0.32">
+<ontology name="compensation" version="0.33">
   <feature name="Monetary" weight="0.59" kind="plug">
     <basis>the share of direct pay in the usual job, computed from Maestas and others 2018</basis>
     <instance id="wage"/>
@@ -220,7 +220,7 @@ To measure a person's feature values, look in the record first, such as the agre
 
 ## Frames
 
-A frame holds one feature value for each feature. A value runs from 0, none of the feature, to 1, all of it. A person's job is a real frame, with that person's values. The named frames below are defaults: each is named for one kind of position and holds the feature values typical of it, taken from the real frames of people who hold that position. The name triggers the whole frame, so a job called volunteer work has a value for every feature before anything else is known. Start a job from the named frame, then change each value that the record or the person settles. A frame can stand in any of the three blocks in the next section.
+The frames below are defaults. Each is named for one kind of position and holds the feature values typical of it, taken from the real frames of people who hold that position. The name triggers the whole frame, so a job called volunteer work has a value for every feature before anything else is known. Start a job from the named frame, then change each value that the record or the person settles. A frame can stand in any of the three blocks in the next section.
 
 | Feature | Primary employment | Secondary employment | Academic appointment | Volunteer |
 |---|---|---|---|---|
