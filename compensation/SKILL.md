@@ -5,7 +5,7 @@ description: "An ontology of compensation. Use whenever a task is given to a per
 
 # Compensation
 
-v0.16, 27 December 2026
+v0.17, 27 December 2026
 
 This skill is an ontology of compensation. A feature is one thing that compensates a person. The features are distinct: each one stands alone and carries one weight. The weights of all the features sum to 1.0.
 
@@ -16,7 +16,7 @@ A weight's kind says where the weight comes from. A plug is a figure found onlin
 To measure a person's compensation, take each feature from the record first, such as the agreement, the payroll and mail. When the record does not settle a feature, ask the person its question. A feature with no question lists its instances, so ask which of them the person has.
 
 ```xml
-<ontology name="compensation" version="0.16">
+<ontology name="compensation" version="0.17">
   <feature name="Monetary" weight="0.59" kind="plug">
     <basis>the share of direct pay in the usual job, computed from Maestas and others 2018</basis>
     <instance id="wage"/>
@@ -224,7 +224,7 @@ Score a person on the features that the person values (rule 3). If every feature
 - **Benefits** counts 0.12 when the person has the benefits that the person values. When the person values none, Monetary counts 0.71 in place of 0.59.
 - **The other features** that the person values share 0.29, in proportion to their weights. The person scores the shares of the ones that the person has.
 
-Market pay with every feature that the person values scores 1.0. Under 1.0, name the features that would bring the score to 1.0, but do not name favoritism (rule 5) or a minimum block of work (rule 7). For a person who values only pay, about 1.4 times market pay reaches 1.0. When a person will not do dirty, dangerous or demeaning work at any pay, do not offer it. For unpaid work, leave Monetary and Benefits out, and the full score is 0.29.
+Market pay with every feature that the person values scores 1.0. Under 1.0, name the features that would bring the score to 1.0, but do not name favoritism (rule 5). For a person who values only pay, about 1.4 times market pay reaches 1.0. When a person will not do dirty, dangerous or demeaning work at any pay, do not offer it. For unpaid work, leave Monetary and Benefits out, and the full score is 0.29.
 
 Example: market pay is $100 an hour, and the person is paid $100. The person values gratitude and company social events, has both, and values no benefits. The score is 0.71 + 0.29 = 1.0. A second person at the same pay also wants to avoid dirty, dangerous or demeaning work, and the job is full of it. The three weigh 0.0051, 0.0051 and 0.0138, so the score is 0.71 + 0.29 x 0.0102 / 0.0240 = 0.83. A third person is like the first, but values a pension, which the job does not offer. The score is 0.59 + 0.29 = 0.88, and a pension brings it to 1.0.
 
@@ -255,7 +255,7 @@ The cutoff in dollars was guessed at a working value through the same review of 
 7. **Prevent six reasons that people leave.** When a person does paid tasks over time, check for each one. When most people left in the first 90 days, start with role fit, and leave the pay as it is when it is at market pay. A higher rate fixes none of the six. It can only make up for them, at about 1.4 times market pay or more. In a review of turnover studies, rewards beyond pay, leadership and job security each had more to do with who stays than pay did (Rubenstein and others 2017, Table 2).
    - **The work is a side job.** A high hourly rate with a free schedule can draw people who want a side job, and the work then comes behind any steadier job. Add predictability, weekly availability and role fit.
    - **The expectations are unclear.** A skilled person who has to guess what is wanted moves to clearer work. Add task scoping, clear priorities, structured feedback, weekly check-ins and accountability.
-   - **The person carries all the risk.** With only an hourly rate, a slow month or a week off pays nothing. Add steady pay, steady hours and an on-call bench, with paid time off or a health stipend for an employee and predictability for a contractor. Do not offer a minimum block of work, because it is not feasible.
+   - **The person carries all the risk.** With only an hourly rate, a slow month or a week off pays nothing. Add steady pay, steady hours and an on-call bench, with paid time off or a health stipend for an employee and predictability for a contractor.
    - **The work is boring.** A person who does the same task again and again may look for something new. Add continuous novelty.
    - **The person works alone.** A person who hears only from whoever gives the tasks has no team to stay with. Add attention from coworkers or company social events.
    - **There is no next step.** With one rate for everyone, a person who has mastered the work has nowhere to go. Add career progression.
