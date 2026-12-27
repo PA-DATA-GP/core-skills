@@ -5,7 +5,7 @@ description: "An ontology of compensation. Use whenever a task is given to a per
 
 # Compensation
 
-v0.20, 27 December 2026
+v0.21, 27 December 2026
 
 This skill is an ontology of compensation. A feature is one thing that compensates a person. The features are distinct: each one stands alone and carries one weight. The weights of all the features sum to 1.0.
 
@@ -16,7 +16,7 @@ A weight's kind says where the weight comes from. A plug is a figure found onlin
 To measure a person's compensation, take each feature from the record first, such as the agreement, the payroll and mail. When the record does not settle a feature, ask the person its question. A feature with no question lists its instances, so ask which of them the person has.
 
 ```xml
-<ontology name="compensation" version="0.20">
+<ontology name="compensation" version="0.21">
   <feature name="Monetary" weight="0.59" kind="plug">
     <basis>the share of direct pay in the usual job, computed from Maestas and others 2018</basis>
     <instance id="wage"/>
@@ -241,6 +241,7 @@ The same guesses also give a sum in dollars an hour. Monetary is the person's pa
 | health insurance | $0.97 for each dollar that the company pays (Johnston 2025) |
 | health stipend | $1.00 for each dollar, when the person's pay does not already include it |
 | retirement contribution | $1.04 for each dollar that the company pays (Johnston 2025) |
+| access to a 401(k) with no match | 4.4% of market pay (Cole and Taska 2023) |
 | pension | $0.60 for each dollar that the company pays (Johnston 2025) |
 | paid time off | 1.64% of market pay for each paid day off in the year up to ten, then 0.66% for each day up to twenty (Maestas and others 2018) |
 | deferred bonus | $1.00 for each dollar that the person expects to get, a guess |
@@ -296,6 +297,7 @@ When a person at or over the cutoff leaves, or a person under it stays, change t
 - Oriana Bandiera, Iwan Barankay and Imran Rasul, "Social Connections and Incentives in the Workplace: Evidence from Personnel Data." Econometrica, volume 77, number 4, 2009, pages 1047 to 1094, sections 1 and 2.1, on fruit pickers on piece rates who picked and earned 9 percent more when they were socially connected to a manager on a fixed wage. Read in summary on 26 December 2026, in the working paper of September 2007. https://discovery-pp.ucl.ac.uk/14520/1/14520.pdf
 - Florens Focke, Ernst Maug and Alexandra Niessen-Ruenzi, "The impact of firm prestige on executive compensation." Journal of Financial Economics, volume 123, number 2, 2017, pages 313 to 336, on chief executives who are paid less at admired companies. Read in the abstract on 26 December 2026. https://www.ecgi.global/publications/working-papers/the-impact-of-firm-prestige-on-executive-compensation
 - Andrew C. Johnston, "Preferences, Selection, and the Structure of Teacher Pay." American Economic Journal: Applied Economics, volume 17, number 3, 2025, pages 310 to 346, on teachers in one Texas school district who chose between jobs. The prices are from NBER Working Paper 33088, pages 3, 12 and 13, read in summary on 27 December 2026. https://www.nber.org/papers/w33088
+- Allison Cole and Bledi Taska, "Worker Valuation of Retirement Benefits." Working paper, 26 April 2023, page 32 and Table 13, on 1,600 U.S. workers and job seekers who chose between two job offers. The 4.4 percent is its maximum-likelihood estimate for a plan with no match against no plan, and its Table 12 gives 3.4 percent among the people who took the plan at lower pay. The abstract of the version of August 2026 gives nearly 5 percent for having a 401(k) and does not say whether the plan has a match. Read in summary on 27 December 2026. https://static1.squarespace.com/static/6359b264b3612726d53648bb/t/644951232633787cf3e8f564/1682526499863/ACole_JMP_Current.pdf
 - Dillon Fuchsman, Josh B. McGee and Gema Zamarro, "Teachers' Willingness to Pay for Retirement Benefits: A National Stated Preferences Experiment." EdWorkingPaper 20-313, 2020. Read in search excerpts on 26 December 2026. https://www.edworkingpapers.com/sites/default/files/ai20-313.pdf
 - Board of Governors of the Federal Reserve System, Consumer Credit, G.19, finance rate on 24-month personal loans at commercial banks, 11.90 percent in August 2026. Read in search excerpts on 26 December 2026. https://alfred.stlouisfed.org/series?seid=TERMCBPER24NS
 - Internal Revenue Code, 26 U.S.C. 3111, on the employer's Social Security tax of 6.2 percent and Medicare tax of 1.45 percent. Read in summary on 26 December 2026, in the copy at uscode.house.gov. https://www.law.cornell.edu/uscode/text/26/3111
