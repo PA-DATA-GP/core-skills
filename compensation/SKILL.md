@@ -5,7 +5,7 @@ description: "An ontology of compensation. Load the skills ontology and frame, i
 
 # Compensation
 
-v0.34, 27 December 2026
+v0.35, 27 December 2026
 
 This skill is an instance of an ontology, the ontology of compensation. It depends on two skills in PA-DATA-GP/ontology-skills, which define the concepts, so load both. The skill ontology says what an ontology and a feature weight are. The skill frame says what a frame and a feature value are.
 
@@ -18,7 +18,7 @@ A weight's kind says where the weight comes from. A plug is a figure found onlin
 To measure a person's feature values, look in the record first, such as the agreement, the payroll and mail. When the record does not settle the value for a feature, ask the person its question. A feature with no question lists its instances, so ask which of them the person has.
 
 ```xml
-<ontology name="compensation" version="0.34">
+<ontology name="compensation" version="0.35">
   <feature name="Monetary" weight="0.59" kind="plug">
     <basis>the share of direct pay in the usual job, computed from Maestas and others 2018</basis>
     <instance id="wage"/>
@@ -310,9 +310,9 @@ One day of five gives Monetary and Benefits a value of 0.2 each. The full-time j
 
 The cutoff between stay and leave is an index score of 0.69. It is a working number, guessed through a review of past employees. The review uses only past employees who held the job as their primary job, not those who held it as a second job. At 0.69 or more, expect the person to stay. Under 0.69, expect the person to leave.
 
-The cutoff was set when the index score counted one job. It was reviewed for three jobs on 27 December 2026, and it stays at 0.69. With the job that they left as the primary job and the other two assumed, all the past employees in the review score well under 0.69. The review does not show that 0.69 is better than a lower cutoff, because it has no comparable group of people who stayed.
+The cutoff was set when the index score counted one job. It was reviewed for three jobs on 27 December 2026, and it stays at 0.69. With the job that they left as the primary job and the other two assumed, all the past employees in the review score under 0.69. The review does not show that 0.69 is better than a lower cutoff, because it has no comparable group of people who stayed.
 
-Because no one in the review stayed, the review compares the index score with how long each person stayed. Count the months from the person's first day to the day when the job stopped being the person's primary job, and take the rank correlation of the months with the scores. It is 1 when a higher score always goes with a longer stay, and 0 when the two are unrelated. On 27 December 2026 it was 0.2 for the 12 past employees whose dates are in the record. With 12 people, chance alone gives that much about one time in four, so the index score does not yet show how long a person stays.
+Because no one in the review stayed, the review compares the index score with how long each person stayed. Count the months from the person's first day to the day when the job stopped being the person's primary job, and take the rank correlation of the months with the scores. It is 1 when a higher score always goes with a longer stay, and 0 when the two are unrelated. On 27 December 2026 it was 0.4 for the 13 past employees whose dates are in the record. With 13 people, chance alone gives that much about one time in nine, so the index score does not yet show how long a person stays.
 
 A bare full-time job, like the one in the examples, scores 0.68 with two assumed jobs, and 0.77 or more with one known $0 job. For a person with such a job, the cutoff then mostly shows whether a second or third job is known, so look for one in the record before expecting the person to leave. The primary employment frame scores 0.89 by itself, over the cutoff whatever the other two jobs are.
 
