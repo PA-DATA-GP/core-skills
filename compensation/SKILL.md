@@ -5,7 +5,7 @@ description: "An ontology of compensation. Use whenever a task is given to a per
 
 # Compensation
 
-v0.24, 27 December 2026
+v0.25, 27 December 2026
 
 This skill is an ontology of compensation. A feature is one thing that compensates a person. The features are distinct: each one stands alone and carries one weight. The weights of all the features sum to 1.0.
 
@@ -16,7 +16,7 @@ A weight's kind says where the weight comes from. A plug is a figure found onlin
 To measure a person's compensation, take each feature from the record first, such as the agreement, the payroll and mail. When the record does not settle a feature, ask the person its question. A feature with no question lists its instances, so ask which of them the person has.
 
 ```xml
-<ontology name="compensation" version="0.24">
+<ontology name="compensation" version="0.25">
   <feature name="Monetary" weight="0.59" kind="plug">
     <basis>the share of direct pay in the usual job, computed from Maestas and others 2018</basis>
     <instance id="wage"/>
@@ -238,7 +238,7 @@ One day of five counts 0.2 of Monetary and 0.2 of Benefits. The full-time job ha
 
 ## Cutoff definition
 
-The cutoff between stay and leave was guessed at a working value through a review of past employees. The working value is an index score of 0.69. At 0.69 or more, expect the person to stay. Under 0.69, expect the person to leave.
+The cutoff between stay and leave was guessed at a working value through a review of past employees. The review uses only past employees who held the job as their primary job, not those who held it as a second job. The working value is an index score of 0.69. At 0.69 or more, expect the person to stay. Under 0.69, expect the person to leave.
 
 The cutoff is pragmatic. A later review can move it, and a change to the weights calls for a new review.
 
