@@ -5,7 +5,7 @@ description: "An ontology of compensation. Use whenever a task is given to a per
 
 # Compensation
 
-v0.18, 27 December 2026
+v0.19, 27 December 2026
 
 This skill is an ontology of compensation. A feature is one thing that compensates a person. The features are distinct: each one stands alone and carries one weight. The weights of all the features sum to 1.0.
 
@@ -16,7 +16,7 @@ A weight's kind says where the weight comes from. A plug is a figure found onlin
 To measure a person's compensation, take each feature from the record first, such as the agreement, the payroll and mail. When the record does not settle a feature, ask the person its question. A feature with no question lists its instances, so ask which of them the person has.
 
 ```xml
-<ontology name="compensation" version="0.18">
+<ontology name="compensation" version="0.19">
   <feature name="Monetary" weight="0.59" kind="plug">
     <basis>the share of direct pay in the usual job, computed from Maestas and others 2018</basis>
     <instance id="wage"/>
@@ -169,8 +169,8 @@ To measure a person's compensation, take each feature from the record first, suc
     <question>Does onboarding teach the person the role in the first weeks?</question>
   </feature>
   <feature name="Paid work sample" weight="0.0020" kind="guess">
-    <basis>2% of pay</basis>
-    <question>Was the person paid for a work sample before the work started?</question>
+    <basis>2% of pay, because a person who tries the work before being hired knows what the job is: turnover in one city government fell from 40% to under 3% after it began to use work samples (Cascio and Phillips 1979), though an earlier study had mixed results (Farr and others 1973)</basis>
+    <question>Before being hired, was the person paid to do a short piece of the job, such as one day of the work?</question>
   </feature>
   <feature name="Rare things" weight="0.0020" kind="guess">
     <basis>2% of pay</basis>
@@ -293,3 +293,5 @@ When a person at or over the cutoff leaves, or a person under it stays, change t
 - Ourega-Zoé Ejebu, Shabbar Jaffry, Joanne Turnbull, Clare Huxley and Emma Pollard, "Bring our nurses back: a discrete choice experiment to elicit preferences for returning to NHS nursing." BMJ Open, volume 16, number 12, December 2026, Table 4, on 480 nurses in England who had left. Read in summary on 26 December 2026. https://pmc.ncbi.nlm.nih.gov/articles/PMC13879443/
 - Di Tong and Haifeng Wang, "More than money: The symbolic role of stock options in tech worker attraction by technology startups." Journal of Business Venturing, volume 41, number 6, November 2026, article 106640, section 3.3.2, on tech workers in China who chose between job offers. The 33 percent is computed from 3,580 yuan a month for the stock options and an average wage of 10,745 yuan a month. The authors call the 3,580 yuan "very crude." Read in summary on 27 December 2026. https://www.sciencedirect.com/science/article/pii/S0883902626000704
 - Kevin F. Hallock, "Employee Choice Over Pay Mix." Workspan, volume 56, number 11, November 2013, pages 12 to 14, on a technical company whose employees chose how much of their pay to take as salary, stock options and an at-risk bonus. Women took 8 percent in stock options and men 17 percent, and the 12.5 percent is the middle of the two. Read in summary on 27 December 2026. https://scholarship.richmond.edu/cgi/viewcontent.cgi?article=1093&context=economics-faculty-publications
+- Wayne F. Cascio and Niel F. Phillips, "Performance Testing: A Rose Among Thorns?" Personnel Psychology, volume 32, number 4, 1979, pages 751 to 766, on 21 performance tests given to 263 applicants for city government jobs. The turnover figures cover the 9 to 26 months after the tests began. The excerpts do not say whether the applicants were paid. Read in search excerpts on 27 December 2026. https://eric.ed.gov/?id=EJ215389
+- James L. Farr, Brian S. O'Leary and C. J. Bartlett, "Effect of Work Sample Test Upon Self-Selection and Turnover of Job Applicants." Journal of Applied Psychology, volume 58, 1973, pages 283 to 285, on 160 applicants for sewing machine jobs. It found some support for lower turnover among the white applicants and none among the Black applicants. Read in search excerpts on 27 December 2026. https://doi.org/10.1037/h0035657
