@@ -1,11 +1,11 @@
 ---
 name: compensation
-description: "An ontology of compensation. Use whenever a task is given to a person, or a chat asks what compensates a person or whether it is enough to retain the person. It holds the features of compensation, from monetary to gratitude, each with one weight. The weights sum to 1.0. Load it before the person is asked, and even when no one mentions pay, because a volunteer, a student or a colleague is compensated too."
+description: "An ontology of compensation. Use whenever a task is given to a person, or a chat asks what compensates a person or whether it is enough to retain the person. It holds the features of compensation, from monetary to gratitude, each with one weight. The weights sum to 1.0. It also holds named frames, such as volunteer and secondary employment, each a typical guess for every feature. Load it before the person is asked, and even when no one mentions pay, because a volunteer, a student or a colleague is compensated too."
 ---
 
 # Compensation
 
-v0.27, 27 December 2026
+v0.28, 27 December 2026
 
 This skill is an ontology of compensation. A feature is one thing that compensates a person. The features are distinct: each one stands alone and carries one weight. The weights of all the features sum to 1.0.
 
@@ -16,7 +16,7 @@ A weight's kind says where the weight comes from. A plug is a figure found onlin
 To measure a person's compensation, take each feature from the record first, such as the agreement, the payroll and mail. When the record does not settle a feature, ask the person its question. A feature with no question lists its instances, so ask which of them the person has.
 
 ```xml
-<ontology name="compensation" version="0.27">
+<ontology name="compensation" version="0.28">
   <feature name="Monetary" weight="0.59" kind="plug">
     <basis>the share of direct pay in the usual job, computed from Maestas and others 2018</basis>
     <instance id="wage"/>
@@ -216,6 +216,61 @@ To measure a person's compensation, take each feature from the record first, suc
 </ontology>
 ```
 
+## Frames
+
+A frame is a named set of guesses, one for each feature, that is typical of one kind of position. A guess runs from 0, none of the feature, to 1, all of it. The name triggers the whole set, so a job called volunteer work has a guess for every feature before anything else is known. Start a job from the frame with its name, then change each guess that the record or the person settles. A frame can stand in any of the three blocks in the next section.
+
+| Feature | Primary employment | Secondary employment | Academic appointment | Volunteer | Student |
+|---|---|---|---|---|---|
+| Monetary | 1 | 0.2 | 0 | 0 | 0 |
+| Benefits | 1 | 0 | 0 | 0 | 0 |
+| Minimum block of work | 1 | 0 | 0 | 0 | 0 |
+| Company ownership | 0 | 0 | 0 | 0 | 0 |
+| No unpaid overtime | 0.5 | 1 | 0 | 0 | 0 |
+| Avoidance of dirty, dangerous or demeaning work | 1 | 1 | 1 | 1 | 1 |
+| Job security | 0.9 | 0.4 | 0.6 | 0.6 | 0.6 |
+| Respect | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 |
+| Role fit | 0.9 | 0.9 | 0.8 | 0.8 | 0.8 |
+| Debt/trust | 0.2 | 0.2 | 0.2 | 0.2 | 0 |
+| Attention from coworkers | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
+| Steady pay | 1 | 0.1 | 0 | 0 | 0 |
+| Favoritism | 0.1 | 0.1 | 0.1 | 0.1 | 0 |
+| Associated prestige | 0.7 | 0.6 | 0.9 | 0.4 | 0.8 |
+| W-2 payroll taxes covered | 1 | 1 | 0 | 0 | 0 |
+| Larger purpose | 0.8 | 0.8 | 0.8 | 0.8 | 0.5 |
+| Choosing how to work | 0.9 | 0.9 | 0.9 | 0.7 | 0.6 |
+| Remote work | 1 | 0.7 | 1 | 0.5 | 0.3 |
+| SME support | 0.7 | 0.5 | 0.6 | 0.3 | 0.7 |
+| Free schedule | 1 | 0.8 | 1 | 0.7 | 0.5 |
+| Access | 0.7 | 0.6 | 0.8 | 0.8 | 0.6 |
+| Relief | 0.4 | 0.4 | 0.4 | 0.4 | 0.1 |
+| Continuous novelty | 0.6 | 0.6 | 0.7 | 0.5 | 0.8 |
+| On-call bench | 0.2 | 0.3 | 0 | 0.3 | 0 |
+| Gratitude | 0.6 | 0.7 | 0.6 | 0.5 | 0.2 |
+| Learning | 0.5 | 0.3 | 0.6 | 0.5 | 1 |
+| Company social events | 0.4 | 0.4 | 0.5 | 0.8 | 0.7 |
+| Career progression | 0.1 | 0.1 | 0.1 | 0.1 | 0.6 |
+| Steady hours | 1 | 0.1 | 0 | 0 | 0.5 |
+| SME network | 0.7 | 0.6 | 0.8 | 0.5 | 0.6 |
+| Customer base | 0.4 | 0.4 | 0.2 | 0.3 | 0 |
+| Weekly availability | 0.5 | 0.5 | 0.5 | 0.5 | 0.8 |
+| Predictability | 0.4 | 0.4 | 0.3 | 0.6 | 0.9 |
+| Onboarding | 0.3 | 0.3 | 0.2 | 0.2 | 0.6 |
+| Paid work sample | 0.1 | 0.1 | 0 | 0 | 0 |
+| Rare things | 0 | 0 | 0 | 0 | 0 |
+| Fair trade | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 |
+| Task scoping | 0.3 | 0.4 | 0.2 | 0.6 | 0.8 |
+| Clear priorities | 0.4 | 0.4 | 0.3 | 0.5 | 0.6 |
+| Structured feedback | 0.3 | 0.4 | 0.3 | 0.2 | 0.9 |
+| Weekly check-ins | 0.2 | 0.4 | 0.2 | 0.2 | 0.5 |
+| Accountability | 0.4 | 0.4 | 0.3 | 0.5 | 0.7 |
+| Work tools | 0.3 | 0.3 | 0.1 | 0.1 | 0.3 |
+| Software licenses | 0.8 | 0.6 | 0.5 | 0.3 | 0.8 |
+| Unpaid leave on short notice | 0.5 | 1 | 1 | 1 | 0.5 |
+| **Index score of the job alone** | **0.89** | **0.25** | **0.12** | **0.11** | **0.11** |
+
+All the values are guesses, so improve them as more people are measured. The first four frames are templates from real positions: two full-time jobs, eight second jobs of a few hours a week, the $0 appointments of a university lab, and the officers of a political club. For the jobs, each value is the middle guess. The student frame is guessed from three university students. Primary employment rests on two people who choose where and when they work, so remote work and free schedule are likely too high for most jobs. Learning for a volunteer is raised from 0.3 to 0.5, because learning ranks second among the reasons to volunteer across 48 studies (Chacón and others 2017). Studies also support the volunteer's guesses for respect, gratitude and attention from coworkers: respect and awards go with staying (Boezeman and Ellemers 2007; Walk and others 2019), and social contact matters more to volunteers than to employees (Pearce 1983).
+
 ## The score
 
 To get a person's index score, guess from 0 to 1 how much of each feature the person has, multiply each guess by the feature's weight, and add the products for all the features. For Monetary, the guess is the person's pay for a usual week divided by a full-time week at market pay, and at most 1. Market pay is what the same work pays elsewhere.
@@ -238,16 +293,16 @@ The total does not show which of the three jobs the person keeps, because a full
 
 Example: a person works full time at market pay, has all of gratitude and company social events, and has nothing else from that job. The other two jobs are not known, so assume them. The index score is 0.59 + 0.0051 + 0.0051 from the full-time job and 0.0128 + 0.0071 + 0.0061 from the assumed jobs, or 0.63. It is under the cutoff of 0.69, so expect the person to leave. The person values a pension and paid time off. With all of Benefits, the score is 0.75, so expect the person to stay.
 
-Four more examples use the same weights and the same cutoff. They cover paid employment at Palo Alto Data Group (PADG), an academic appointment at Stanford's Workforce Lab, and volunteer work for Silicon Valley Working Blue, a political club. Each job is scored on guesses, and each figure is what the job adds to the total, rounded.
+Four more examples use the same weights and the same cutoff. They cover paid employment at Palo Alto Data Group (PADG), an academic appointment at Stanford's Workforce Lab, and volunteer work for Silicon Valley Working Blue, a political club. Each job is scored on guesses, and each figure is what the job adds to the total. The figures are rounded, so a row can differ from its score by 0.01.
 
 | Kind of work | Profession | Contribution to profession | Contribution to community | Index score |
 |---|---|---|---|---|
 | Paid employment | PADG, one day a week at market pay: 0.29 | assumed: 0.01 | assumed: 0 | 0.30, so expect the person to leave |
-| Academic appointment | full-time: 0.65 | Workforce Lab, $0: 0.12 | assumed: 0 | 0.77, so expect the person to stay |
-| Club volunteer | full-time: 0.65 | assumed: 0 | Working Blue, $0: 0.12 | 0.77, so expect the person to stay |
-| All three jobs known | full-time: 0.65 | Workforce Lab, $0: 0.12 | Working Blue, $0: 0.04 | 0.82, so expect the person to stay |
+| Academic appointment | full-time: 0.65 | Workforce Lab, $0: 0.12 | assumed: 0 | 0.78, so expect the person to stay |
+| Club volunteer | full-time: 0.65 | assumed: 0.01 | Working Blue, $0: 0.11 | 0.77, so expect the person to stay |
+| All three jobs known | full-time: 0.65 | Workforce Lab, $0: 0.12 | Working Blue, $0: 0.05 | 0.82, so expect the person to stay |
 
-One day of five counts 0.2 of Monetary and 0.2 of Benefits. The full-time job has all of Monetary, minimum block of work, no unpaid overtime, steady pay, W-2 payroll taxes covered and steady hours, and nothing else. The two $0 jobs have the same guesses, so the second one adds only what the first left under 1. With two assumed jobs, the full-time job scores 0.68, under the cutoff.
+One day of five counts 0.2 of Monetary and 0.2 of Benefits. The full-time job has all of Monetary, minimum block of work, no unpaid overtime, steady pay, W-2 payroll taxes covered and steady hours, and nothing else, so it gives less than the primary employment frame. The examples use the academic appointment frame for the Workforce Lab job and the volunteer frame for the Working Blue job. The two frames share many features, so the second job adds only what the first left under 1. With two assumed jobs, the full-time job scores 0.68, under the cutoff.
 
 ## Cutoff definition
 
@@ -257,7 +312,7 @@ The working value was set when the score counted one job. It was reviewed for th
 
 Because no one in the review stayed, the review compares the index score with how long each person stayed. Count the months from the person's first day to the day when the job stopped being the person's primary job, and take the rank correlation of the months with the scores. It is 1 when a higher score always goes with a longer stay, and 0 when the two are unrelated. On 27 December 2026 it was between 0.1 and 0.2 for the 12 past employees whose dates are in the record. It is a range because the records give two start dates for one of them. With 12 people, chance alone gives that much about one time in three, so the score does not yet show how long a person stays.
 
-A full-time job at market pay with two assumed jobs scores 0.68, and the same job with one known $0 job scores 0.77. For a person with a full-time job, the cutoff then mostly shows whether a second or third job is known, so look for one in the record before expecting the person to leave.
+A bare full-time job, like the one in the examples, scores 0.68 with two assumed jobs, and 0.77 or more with one known $0 job. For a person with such a job, the cutoff then mostly shows whether a second or third job is known, so look for one in the record before expecting the person to leave. The primary employment frame scores 0.89 by itself, over the cutoff whatever the other two jobs are.
 
 The cutoff is pragmatic. A later review can move it, and a change to the weights calls for a new review.
 
@@ -338,3 +393,7 @@ When a person at or over the cutoff leaves, or a person under it stays, change t
 - Kevin F. Hallock, "Employee Choice Over Pay Mix." Workspan, volume 56, number 11, November 2013, pages 12 to 14, on a technical company whose employees chose how much of their pay to take as salary, stock options and an at-risk bonus. Women took 8 percent in stock options and men 17 percent, and the 12.5 percent is the middle of the two. Read in summary on 27 December 2026. https://scholarship.richmond.edu/cgi/viewcontent.cgi?article=1093&context=economics-faculty-publications
 - Wayne F. Cascio and Niel F. Phillips, "Performance Testing: A Rose Among Thorns?" Personnel Psychology, volume 32, number 4, 1979, pages 751 to 766, on 21 performance tests given to 263 applicants for city government jobs. The turnover figures cover the 9 to 26 months after the tests began. The excerpts do not say whether the applicants were paid. Read in search excerpts on 27 December 2026. https://eric.ed.gov/?id=EJ215389
 - James L. Farr, Brian S. O'Leary and C. J. Bartlett, "Effect of Work Sample Test Upon Self-Selection and Turnover of Job Applicants." Journal of Applied Psychology, volume 58, 1973, pages 283 to 285, on 160 applicants for sewing machine jobs. It found some support for lower turnover among the white applicants and none among the Black applicants. Read in search excerpts on 27 December 2026. https://doi.org/10.1037/h0035657
+- Fernando Chacón, Gema Gutiérrez, Verónica Sauto, María Luisa Vecina and Alfonso Pérez, "Volunteer Functions Inventory: A Systematic Review." Psicothema, volume 29, number 3, 2017, pages 306 to 316, Table 3, on 48 studies of about 22,000 volunteers. Values rank first among the reasons to volunteer, and understanding, which is learning, ranks second. Read in summary on 27 December 2026. https://www.psicothema.com/pdf/4398.pdf
+- Edwin J. Boezeman and Naomi Ellemers, "Volunteering for Charity: Pride, Respect, and the Commitment of Volunteers." Journal of Applied Psychology, volume 92, number 3, 2007, pages 771 to 785, on fundraising volunteers, among whom respect went with the intent to remain. Read in the abstract on 27 December 2026. https://doi.org/10.1037/0021-9010.92.3.771
+- Marlene Walk, Ruodan Zhang and Laura C. Littlepage, "'Don't You Want to Stay?' The Impact of Training and Recognition as Human Resource Practices on Volunteer Turnover." Nonprofit Management and Leadership, 2019, on the volunteers of one scouting council in Indiana, where those who got a discretionary award were 34 percent less likely to leave. Read in summary on 27 December 2026. https://doi.org/10.1002/nml.21344
+- Jone L. Pearce, "Job Attitude and Motivation Differences Between Volunteers and Employees From Comparable Organizations." Journal of Applied Psychology, volume 68, number 4, 1983, pages 646 to 652, on volunteers' higher social and service motivation and lower intent to leave. Read in summary on 27 December 2026. https://escholarship.org/uc/item/3kp8859s
