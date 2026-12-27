@@ -5,7 +5,7 @@ description: "An ontology of compensation. Use whenever a task is given to a per
 
 # Compensation
 
-v0.30, 27 December 2026
+v0.31, 27 December 2026
 
 This skill is an ontology of compensation. A feature is one thing that compensates a person. The features are distinct: each one stands alone and carries one weight. The weights of all the features sum to 1.0.
 
@@ -16,7 +16,7 @@ A weight's kind says where the weight comes from. A plug is a figure found onlin
 To measure a person's compensation, take each feature from the record first, such as the agreement, the payroll and mail. When the record does not settle a feature, ask the person its question. A feature with no question lists its instances, so ask which of them the person has.
 
 ```xml
-<ontology name="compensation" version="0.30">
+<ontology name="compensation" version="0.31">
   <feature name="Monetary" weight="0.59" kind="plug">
     <basis>the share of direct pay in the usual job, computed from Maestas and others 2018</basis>
     <instance id="wage"/>
@@ -376,7 +376,7 @@ When a person at or over the cutoff leaves, or a person under it stays, change t
 - Oriana Bandiera, Iwan Barankay and Imran Rasul, "Social Incentives in the Workplace." Review of Economic Studies, volume 77, number 2, 2010, on workers who gave up pay to keep pace with friends. Read in the abstract on 26 December 2026. https://doi.org/10.1111/j.1467-937X.2009.00574.x
 - Ian Larkin, "Paying $30,000 for a Gold Star: An Empirical Investigation into the Value of Peer Recognition to Software Salespeople," on an award that carries recognition and no money. Read in search excerpts on 26 December 2026. https://img.nber.org/conferences/2011/OEs11/Larkin.pdf
 - Peter Ganong, Pascal Noel, Christina Patterson, Joseph Vavra and Alexander Weinberg, "Earnings Instability." NBER Working Paper 34227, September 2025, revised July 2026, on hourly workers and steady pay. Read in search excerpts on 26 December 2026. https://www.nber.org/papers/w34227
-- Arjan Non, Ingrid Rohde, Andries de Grip and Thomas Dohmen, "Mission of the company, prosocial attitudes and job preferences: a discrete choice experiment." CRC TR 224 Discussion Paper 100, 2019, Table 4, page 30, on master's students in the Netherlands who chose between jobs that pay 1,800 to 2,200 euros a month. The percents are computed against 2,000 euros. Read in summary on 26 December 2026. https://www.wiwi.uni-bonn.de/bgsepapers/boncrc/CRCTR224_2019_100.pdf
+- Arjan Non, Ingrid Rohde, Andries de Grip and Thomas Dohmen, "Mission of the company, prosocial attitudes and job preferences: a discrete choice experiment." CRC TR 224 Discussion Paper 100, 2019, Table 4, page 30, on people in the Netherlands who chose between jobs that pay 1,800 to 2,200 euros a month. The percents are computed against 2,000 euros. Read in summary on 26 December 2026. https://www.wiwi.uni-bonn.de/bgsepapers/boncrc/CRCTR224_2019_100.pdf
 - Jason Sockin, "Show Me the Amenity: Are Higher-Paying Firms Better All Around?" CESifo Working Paper 9842, July 2022, Table 3, page 22, on workers' ratings of their jobs. Read in summary on 26 December 2026. https://www.ifo.de/DocDL/cesifo1_wp9842.pdf
 - Oriana Bandiera, Iwan Barankay and Imran Rasul, "Social Connections and Incentives in the Workplace: Evidence from Personnel Data." Econometrica, volume 77, number 4, 2009, pages 1047 to 1094, sections 1 and 2.1, on fruit pickers on piece rates who picked and earned 9 percent more when they were socially connected to a manager on a fixed wage. Read in summary on 26 December 2026, in the working paper of September 2007. https://discovery-pp.ucl.ac.uk/14520/1/14520.pdf
 - Florens Focke, Ernst Maug and Alexandra Niessen-Ruenzi, "The impact of firm prestige on executive compensation." Journal of Financial Economics, volume 123, number 2, 2017, pages 313 to 336, on chief executives who are paid less at admired companies. Read in the abstract on 26 December 2026. https://www.ecgi.global/publications/working-papers/the-impact-of-firm-prestige-on-executive-compensation
@@ -385,7 +385,7 @@ When a person at or over the cutoff leaves, or a person under it stays, change t
 - Dillon Fuchsman, Josh B. McGee and Gema Zamarro, "Teachers' Willingness to Pay for Retirement Benefits: A National Stated Preferences Experiment." EdWorkingPaper 20-313, 2020. Read in search excerpts on 26 December 2026. https://www.edworkingpapers.com/sites/default/files/ai20-313.pdf
 - Board of Governors of the Federal Reserve System, Consumer Credit, G.19, finance rate on 24-month personal loans at commercial banks, 11.90 percent in August 2026. Read in search excerpts on 26 December 2026. https://alfred.stlouisfed.org/series?seid=TERMCBPER24NS
 - Internal Revenue Code, 26 U.S.C. 3111, on the employer's Social Security tax of 6.2 percent and Medicare tax of 1.45 percent. Read in summary on 26 December 2026, in the copy at uscode.house.gov. https://www.law.cornell.edu/uscode/text/26/3111
-- Manuela R. Collis and Clémentine Van Effenterre, "Workplace Hostility." IZA Discussion Paper 18302, December 2025, page 18, on 2,048 students, graduates and alumni of a Canadian university who chose between jobs. Read in summary on 26 December 2026. https://docs.iza.org/dp18302.pdf
+- Manuela R. Collis and Clémentine Van Effenterre, "Workplace Hostility." IZA Discussion Paper 18302, December 2025, page 18, on 2,048 people from a Canadian university who chose between jobs. Read in summary on 26 December 2026. https://docs.iza.org/dp18302.pdf
 - Arindrajit Dube, Suresh Naidu and Adam D. Reich, "Power and Dignity in the Low-Wage Labor Market: Theory and Evidence from Wal-Mart Workers." NBER Working Paper 30441, September 2022. The 6 percent is computed from its Tables A2 and A3, as the step from the lowest to the highest answer on a supervisor's respect. Read in summary on 26 December 2026. https://www.nber.org/papers/w30441
 - Swati Dhingra and Stephen Machin, "The Crisis and Job Guarantees in Urban India." CEP Discussion Paper 1719, September 2020, page 13 and Exhibit 5, page 24, on 2,512 low-wage workers in Indian cities who chose between their usual daily pay with no guaranteed days and lower pay with at least 100 days of work a year. Read in summary on 26 December 2026. https://cep.lse.ac.uk/pubs/download/dp1719.pdf
 - Ourega-Zoé Ejebu, Shabbar Jaffry, Joanne Turnbull, Clare Huxley and Emma Pollard, "Bring our nurses back: a discrete choice experiment to elicit preferences for returning to NHS nursing." BMJ Open, volume 16, number 12, December 2026, Table 4, on 480 nurses in England who had left. Read in summary on 26 December 2026. https://pmc.ncbi.nlm.nih.gov/articles/PMC13879443/
