@@ -1,13 +1,13 @@
 ---
 name: compensation
-description: "An ontology of compensation. Load the skill ontology, in PA-DATA-GP/ontology-skills, with it. Use whenever a task is given to a person, or a chat asks what compensates a person or whether it is enough to retain the person. It holds the features of compensation, from monetary to gratitude, each with one weight. The weights sum to 1.0. It also holds named frames, such as volunteer and secondary employment, each with its typical feature values. Load it before the person is asked, and even when no one mentions pay, because a volunteer or a colleague is compensated too."
+description: "An ontology of compensation. Load the skills ontology and frame, in PA-DATA-GP/ontology-skills, with it. Use whenever a task is given to a person, or a chat asks what compensates a person or whether it is enough to retain the person. It holds the features of compensation, from monetary to gratitude, each with one weight. The weights sum to 1.0. It also holds named frames, such as volunteer and secondary employment, each with its typical feature values. Load it before the person is asked, and even when no one mentions pay, because a volunteer or a colleague is compensated too."
 ---
 
 # Compensation
 
-v0.33, 27 December 2026
+v0.34, 27 December 2026
 
-This skill is an instance of an ontology, the ontology of compensation. The skill ontology, in PA-DATA-GP/ontology-skills, defines the concepts, such as ontology, frame, feature value and feature weight. This skill depends on that skill, so load it too.
+This skill is an instance of an ontology, the ontology of compensation. It depends on two skills in PA-DATA-GP/ontology-skills, which define the concepts, so load both. The skill ontology says what an ontology and a feature weight are. The skill frame says what a frame and a feature value are.
 
 The features here are the things that compensate a person. They are distinct, and their weights sum to 1.0. A feature value here runs from 0, none of the feature, to 1, all of it.
 
@@ -18,7 +18,7 @@ A weight's kind says where the weight comes from. A plug is a figure found onlin
 To measure a person's feature values, look in the record first, such as the agreement, the payroll and mail. When the record does not settle the value for a feature, ask the person its question. A feature with no question lists its instances, so ask which of them the person has.
 
 ```xml
-<ontology name="compensation" version="0.33">
+<ontology name="compensation" version="0.34">
   <feature name="Monetary" weight="0.59" kind="plug">
     <basis>the share of direct pay in the usual job, computed from Maestas and others 2018</basis>
     <instance id="wage"/>
