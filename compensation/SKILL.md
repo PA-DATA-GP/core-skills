@@ -5,7 +5,7 @@ description: "An ontology of compensation. Use whenever a task is given to a per
 
 # Compensation
 
-v0.17, 27 December 2026
+v0.18, 27 December 2026
 
 This skill is an ontology of compensation. A feature is one thing that compensates a person. The features are distinct: each one stands alone and carries one weight. The weights of all the features sum to 1.0.
 
@@ -16,7 +16,7 @@ A weight's kind says where the weight comes from. A plug is a figure found onlin
 To measure a person's compensation, take each feature from the record first, such as the agreement, the payroll and mail. When the record does not settle a feature, ask the person its question. A feature with no question lists its instances, so ask which of them the person has.
 
 ```xml
-<ontology name="compensation" version="0.17">
+<ontology name="compensation" version="0.18">
   <feature name="Monetary" weight="0.59" kind="plug">
     <basis>the share of direct pay in the usual job, computed from Maestas and others 2018</basis>
     <instance id="wage"/>
@@ -218,27 +218,23 @@ To measure a person's compensation, take each feature from the record first, suc
 
 ## The score
 
-Score a person on the features that the person values (rule 3). If every feature counted, a person at market pay would need all of them to reach 1.0.
+To get a person's index score, guess from 0 to 1 how much of each feature the person has, multiply each guess by the feature's weight, and add the products for all the features. For Monetary, the guess is the person's pay divided by market pay, and at most 1. Market pay is what the same work pays elsewhere.
 
-- **Monetary** counts 0.59 times the person's pay divided by market pay. Market pay is what the same work pays elsewhere. When the work is dirty, dangerous or demeaning, take market pay from easier work that needs the same skill, so that the extra pay for it counts as pay above market pay.
-- **Benefits** counts 0.12 when the person has the benefits that the person values. When the person values none, Monetary counts 0.71 in place of 0.59.
-- **The other features** that the person values share 0.29, in proportion to their weights. The person scores the shares of the ones that the person has.
+When the score is under the cutoff in the next section, name the features that would bring it to the cutoff. Choose them by what the person values (rule 3), and do not name favoritism (rule 5). When a person will not do dirty, dangerous or demeaning work at any pay, do not offer it.
 
-Market pay with every feature that the person values scores 1.0. Under 1.0, name the features that would bring the score to 1.0, but do not name favoritism (rule 5). For a person who values only pay, about 1.4 times market pay reaches 1.0. When a person will not do dirty, dangerous or demeaning work at any pay, do not offer it. For unpaid work, leave Monetary and Benefits out, and the full score is 0.29.
+For unpaid work, leave Monetary and Benefits out. The full score is then 0.29, and no cutoff has been set for it.
 
-Example: market pay is $100 an hour, and the person is paid $100. The person values gratitude and company social events, has both, and values no benefits. The score is 0.71 + 0.29 = 1.0. A second person at the same pay also wants to avoid dirty, dangerous or demeaning work, and the job is full of it. The three weigh 0.0051, 0.0051 and 0.0138, so the score is 0.71 + 0.29 x 0.0102 / 0.0240 = 0.83. A third person is like the first, but values a pension, which the job does not offer. The score is 0.59 + 0.29 = 0.88, and a pension brings it to 1.0.
+Example: a person is at market pay, has all of gratitude and company social events, and has nothing else. The index score is 0.59 + 0.0051 + 0.0051 = 0.60. It is under the cutoff of 0.69, so expect the person to leave. The person values a pension and paid time off. With all of Benefits, the score is 0.72, so expect the person to stay.
 
 ## Cutoff definition
 
 The cutoff between stay and leave was guessed at a working value through a review of past employees. The working value is an index score of 0.69. At 0.69 or more, expect the person to stay. Under 0.69, expect the person to leave.
 
-To get the index score, guess from 0 to 1 how much of each feature the person has, multiply each guess by the feature's weight, and add the products for all the features. The score in the section above counts only the features that the person values, so it is not an index score.
-
 The cutoff is pragmatic. A later review can move it, and a change to the weights calls for a new review.
 
 ## Alternative calculation in dollars
 
-The same guesses also give a sum in dollars an hour. Monetary is the person's pay. Every other feature is its percent of pay times market pay times the guess. Add the values for all the features.
+The same guesses also give a sum in dollars an hour. Monetary is the person's pay. Every other feature is its percent of pay times market pay times the guess. Add the values for all the features. When the work is dirty, dangerous or demeaning, take market pay from easier work that needs the same skill, so that the extra pay for it counts as pay above market pay.
 
 The cutoff in dollars was guessed at a working value through the same review of past employees. It is 2.6 times market pay. At or over it, expect the person to stay. Under it, expect the person to leave.
 
@@ -252,7 +248,7 @@ The cutoff in dollars was guessed at a working value through the same review of 
 4. **Offer only what has been agreed.** The money, the access or the name belongs to someone, and that person agrees before it is offered. Until then the compensation is a proposal, and the person who would do the task is not told of it.
 5. **Do not offer favoritism.** The person who is passed over pays for it and did not agree to it. When a task comes with a promise to pick the person later, say that the promise is favoritism, and propose another feature. Picking a person later because that person's work was good is not favoritism.
 6. **Write down each debt.** A fair trade names the return when the task is given. A debt leaves the return open, so it takes trust (Blau 1964). Write who owes whom, for which task and since when, in the place where the task is kept. The debt stays open until it is repaid in another feature. Name an open debt before the person is given another task.
-7. **Prevent six reasons that people leave.** When a person does paid tasks over time, check for each one. When most people left in the first 90 days, start with role fit, and leave the pay as it is when it is at market pay. A higher rate fixes none of the six. It can only make up for them, at about 1.4 times market pay or more. In a review of turnover studies, rewards beyond pay, leadership and job security each had more to do with who stays than pay did (Rubenstein and others 2017, Table 2).
+7. **Prevent six reasons that people leave.** When a person does paid tasks over time, check for each one. When most people left in the first 90 days, start with role fit, and leave the pay as it is when it is at market pay. A higher rate fixes none of the six. It can only make up for them, and pay alone reaches the cutoff in dollars only at 2.6 times market pay. In a review of turnover studies, rewards beyond pay, leadership and job security each had more to do with who stays than pay did (Rubenstein and others 2017, Table 2).
    - **The work is a side job.** A high hourly rate with a free schedule can draw people who want a side job, and the work then comes behind any steadier job. Add predictability, weekly availability and role fit.
    - **The expectations are unclear.** A skilled person who has to guess what is wanted moves to clearer work. Add task scoping, clear priorities, structured feedback, weekly check-ins and accountability.
    - **The person carries all the risk.** With only an hourly rate, a slow month or a week off pays nothing. Add steady pay, steady hours and an on-call bench, with paid time off or a health stipend for an employee and predictability for a contractor.
