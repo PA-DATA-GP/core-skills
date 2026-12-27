@@ -1,11 +1,11 @@
 ---
 name: compensation
-description: "An ontology of compensation. Use whenever a task is given to a person, or a chat asks what compensates a person or whether it is enough to retain the person. It holds the features of compensation, from monetary to gratitude, each with one weight. The weights sum to 1.0. Load it before the person is asked, and even when no one mentions pay, because a volunteer, a student, a colleague or a child at home is compensated too."
+description: "An ontology of compensation. Use whenever a task is given to a person, or a chat asks what compensates a person or whether it is enough to retain the person. It holds the features of compensation, from monetary to gratitude, each with one weight. The weights sum to 1.0. Load it before the person is asked, and even when no one mentions pay, because a volunteer, a student or a colleague is compensated too."
 ---
 
 # Compensation
 
-v0.14, 27 December 2026
+v0.15, 27 December 2026
 
 This skill is an ontology of compensation. A feature is one thing that compensates a person. The features are distinct: each one stands alone and carries one weight. The weights of all the features sum to 1.0.
 
@@ -16,7 +16,7 @@ A weight's kind says where the weight comes from. A plug is a figure found onlin
 To measure a person's compensation, take each feature from the record first, such as the agreement, the payroll and mail. When the record does not settle a feature, ask the person its question. A feature with no question lists its instances, so ask which of them the person has.
 
 ```xml
-<ontology name="compensation" version="0.14">
+<ontology name="compensation" version="0.15">
   <feature name="Monetary" weight="0.59" kind="plug">
     <basis>the share of direct pay in the usual job, computed from Maestas and others 2018</basis>
     <instance id="wage"/>
