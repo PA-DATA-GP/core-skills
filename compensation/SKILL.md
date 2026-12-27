@@ -5,7 +5,7 @@ description: "An ontology of compensation. Use whenever a task is given to a per
 
 # Compensation
 
-v0.8, 26 December 2026
+v0.9, 26 December 2026
 
 This skill is an ontology of compensation. A feature is one thing that compensates a person. The features are distinct: each one stands alone and carries one weight. The weights of all the features sum to 1.0, which is also the threshold to retain a person sustainably.
 
@@ -16,7 +16,7 @@ A weight's kind says where the weight comes from. A plug is a figure found onlin
 To measure a person's compensation, take each feature from the record first, such as the agreement, the payroll and mail. When the record does not settle a feature, ask the person its question. A feature with no question lists its instances, so ask which of them the person has.
 
 ```xml
-<ontology name="compensation" version="0.8">
+<ontology name="compensation" version="0.9">
   <feature name="Monetary" weight="0.59" kind="plug">
     <basis>the share of direct pay in the usual job, computed from Maestas and others 2018</basis>
     <instance id="wage"/>
@@ -35,35 +35,39 @@ To measure a person's compensation, take each feature from the record first, suc
     <instance id="stock options"/>
     <instance id="shares that vest"/>
   </feature>
-  <feature name="On-call bench" weight="0.0205" kind="plug">
+  <feature name="On-call bench" weight="0.0203" kind="plug">
     <basis>16% of pay, to avoid frequent unpaid overtime (Non and others 2019)</basis>
     <question>When the work surges, do people on call take the extra tasks?</question>
   </feature>
-  <feature name="Avoidance of dirty, dangerous or demeaning work" weight="0.0173" kind="plug">
+  <feature name="Avoidance of dirty, dangerous or demeaning work" weight="0.0171" kind="plug">
     <basis>13.5% of pay, the average of 15% and 12% to get out of heavy physical work (Maestas and others 2018)</basis>
     <question>Is the work free of dirty, dangerous or demeaning tasks?</question>
   </feature>
-  <feature name="Job security" weight="0.0167" kind="plug">
+  <feature name="Job security" weight="0.0165" kind="plug">
     <basis>13% of pay, for a permanent contract (Non and others 2019)</basis>
     <question>Does the person expect the job to last?</question>
   </feature>
-  <feature name="Respect" weight="0.0167" kind="plug">
+  <feature name="Respect" weight="0.0165" kind="plug">
     <basis>13% of pay, the average of 19.5% for a job with no bullying or aggression (Collis and Van Effenterre 2025) and 6% for a supervisor's respect, computed from Dube and others 2022</basis>
     <question>Do the people at work treat the person with respect?</question>
   </feature>
-  <feature name="Role fit" weight="0.0160" kind="guess">
+  <feature name="Role fit" weight="0.0159" kind="guess">
     <basis>12.5% of pay, because fit had more to do with staying than pay did (Rubenstein and others 2017)</basis>
     <question>Does the role suit the person's skills?</question>
   </feature>
-  <feature name="Debt/trust" weight="0.0154" kind="plug">
+  <feature name="Debt/trust" weight="0.0152" kind="plug">
     <basis>12% of pay, the yearly rate that banks charge on a personal loan (Federal Reserve 2026)</basis>
     <question>Does whoever gave the task still owe the person for it?</question>
   </feature>
-  <feature name="Attention from coworkers" weight="0.0128" kind="plug">
+  <feature name="Attention from coworkers" weight="0.0127" kind="plug">
     <basis>10% of pay, given up to keep pace with friends at work (Bandiera and others 2010)</basis>
     <question>Do coworkers give the person attention, such as questions about the person's work?</question>
   </feature>
-  <feature name="Favoritism" weight="0.0115" kind="plug">
+  <feature name="Steady pay" weight="0.0127" kind="plug">
+    <basis>10% of pay, given up for pay that stays the same each month (Ganong and others 2025, revised 2026)</basis>
+    <question>Does the person's paycheck stay about the same each week?</question>
+  </feature>
+  <feature name="Favoritism" weight="0.0114" kind="plug">
     <basis>9% of pay, the gain of workers whose manager favored them (Bandiera and others 2009)</basis>
     <question>Was the person promised to be picked ahead of others later?</question>
   </feature>
@@ -72,57 +76,53 @@ To measure a person's compensation, take each feature from the record first, suc
     <instance id="byline"/>
     <instance id="reputation"/>
   </feature>
-  <feature name="W-2 payroll taxes covered" weight="0.0098" kind="plug">
+  <feature name="W-2 payroll taxes covered" weight="0.0097" kind="plug">
     <basis>7.65% of wages, set by law (26 U.S.C. 3111)</basis>
     <question>Does the company cover the employer's payroll taxes for the person as a W-2 employee?</question>
   </feature>
-  <feature name="Steady pay" weight="0.0096" kind="plug">
-    <basis>7.5% of pay, the middle of 4% and 11% (Ganong and others 2025)</basis>
-    <question>Does the person's paycheck stay about the same each week?</question>
-  </feature>
-  <feature name="Larger purpose" weight="0.0096" kind="plug">
+  <feature name="Larger purpose" weight="0.0095" kind="plug">
     <basis>7.5% of pay, the average of 4% (Maestas and others 2018) and 11% (Non and others 2019)</basis>
     <question>Does the work serve a larger purpose, such as safer job sites?</question>
   </feature>
-  <feature name="Choosing how to work" weight="0.0090" kind="plug">
+  <feature name="Choosing how to work" weight="0.0089" kind="plug">
     <basis>7% of pay, the average of 4% (Maestas and others 2018) and 10% (Non and others 2019)</basis>
     <question>Does the person choose how to do the work?</question>
   </feature>
-  <feature name="Remote work" weight="0.0077" kind="plug">
+  <feature name="Remote work" weight="0.0076" kind="plug">
     <basis>6% of pay, the average of 4% (Maestas and others 2018) and 8% (Mas and Pallais 2016)</basis>
     <question>Can the person work remotely?</question>
   </feature>
-  <feature name="SME support" weight="0.0077" kind="plug">
+  <feature name="SME support" weight="0.0076" kind="plug">
     <basis>6% of pay, for mentoring, converted (Sockin 2022)</basis>
     <question>Do subject-matter experts (SMEs) help the person with the work?</question>
   </feature>
-  <feature name="Access" weight="0.0077" kind="guess">
+  <feature name="Access" weight="0.0076" kind="guess">
     <basis>6% of pay</basis>
     <instance id="contacts"/>
     <instance id="rooms"/>
     <instance id="information"/>
   </feature>
-  <feature name="Relief" weight="0.0077" kind="guess">
+  <feature name="Relief" weight="0.0076" kind="guess">
     <basis>6% of pay</basis>
     <question>Does the person get less of something unwanted, such as a weekly report?</question>
   </feature>
-  <feature name="Continuous novelty" weight="0.0077" kind="guess">
+  <feature name="Continuous novelty" weight="0.0076" kind="guess">
     <basis>6% of pay</basis>
     <question>Does the work keep bringing something new, so that it does not bore the person?</question>
   </feature>
-  <feature name="Gratitude" weight="0.0064" kind="plug">
+  <feature name="Gratitude" weight="0.0063" kind="plug">
     <basis>5% of pay, for an award with no prize money (Larkin 2011)</basis>
     <question>Is the person thanked, such as by name at a meeting?</question>
   </feature>
-  <feature name="Learning" weight="0.0064" kind="plug">
+  <feature name="Learning" weight="0.0063" kind="plug">
     <basis>5% of pay, for training (Maestas and others 2018)</basis>
     <question>Does the person learn something from the work, such as a new program?</question>
   </feature>
-  <feature name="Company social events" weight="0.0064" kind="plug">
+  <feature name="Company social events" weight="0.0063" kind="plug">
     <basis>5% of pay, for fun at work, converted (Sockin 2022)</basis>
     <question>Is the person invited to company social events, such as a holiday dinner?</question>
   </feature>
-  <feature name="Free schedule" weight="0.0058" kind="plug">
+  <feature name="Free schedule" weight="0.0057" kind="plug">
     <basis>4.5% of pay, the average of 0 (Mas and Pallais 2016) and 9% (Maestas and others 2018)</basis>
     <question>Does the person choose when to work?</question>
   </feature>
@@ -144,28 +144,28 @@ To measure a person's compensation, take each feature from the record first, suc
     <basis>4% of pay</basis>
     <question>Does the person reach a customer base?</question>
   </feature>
-  <feature name="Weekly availability" weight="0.0026" kind="plug">
+  <feature name="Weekly availability" weight="0.0025" kind="plug">
     <basis>2% of pay, for the work schedule, converted (Sockin 2022)</basis>
     <question>Was the weekly availability that the work needs stated before the work started?</question>
   </feature>
-  <feature name="Predictability" weight="0.0026" kind="guess">
+  <feature name="Predictability" weight="0.0025" kind="guess">
     <basis>2% of pay</basis>
     <instance id="weekly deliverables"/>
     <instance id="milestones"/>
   </feature>
-  <feature name="Onboarding" weight="0.0026" kind="guess">
+  <feature name="Onboarding" weight="0.0025" kind="guess">
     <basis>2% of pay</basis>
     <question>Does onboarding teach the person the role in the first weeks?</question>
   </feature>
-  <feature name="Paid work sample" weight="0.0026" kind="guess">
+  <feature name="Paid work sample" weight="0.0025" kind="guess">
     <basis>2% of pay</basis>
     <question>Was the person paid for a work sample before the work started?</question>
   </feature>
-  <feature name="Rare things" weight="0.0026" kind="guess">
+  <feature name="Rare things" weight="0.0025" kind="guess">
     <basis>2% of pay</basis>
     <question>Is the person paid with a thing that is difficult to acquire, such as an out-of-print book?</question>
   </feature>
-  <feature name="Fair trade" weight="0.0026" kind="guess">
+  <feature name="Fair trade" weight="0.0025" kind="guess">
     <basis>2% of pay</basis>
     <instance id="help in return"/>
     <instance id="contacts"/>
@@ -215,7 +215,7 @@ Score a person on the features that the person values (rule 3). If every feature
 
 Market pay with every feature that the person values scores 1.0. Under 1.0, name the features that would bring the score to 1.0, but do not name favoritism (rule 5). For a person who values only pay, about 1.4 times market pay reaches 1.0. When a person will not do dirty, dangerous or demeaning work at any pay, do not offer it. For unpaid work, leave Monetary and Benefits out, and the threshold is 0.29.
 
-Example: market pay is $100 an hour, and the person is paid $100. The person values gratitude and company social events, has both, and values no benefits. The score is 0.71 + 0.29 = 1.0. A second person at the same pay also wants to avoid dirty, dangerous or demeaning work, and the job is full of it. The three weigh 0.0064, 0.0064 and 0.0173, so the score is 0.71 + 0.29 x 0.0128 / 0.0301 = 0.83. A third person is like the first, but values a pension, which the job does not offer. The score is 0.59 + 0.29 = 0.88, and a pension brings it to 1.0.
+Example: market pay is $100 an hour, and the person is paid $100. The person values gratitude and company social events, has both, and values no benefits. The score is 0.71 + 0.29 = 1.0. A second person at the same pay also wants to avoid dirty, dangerous or demeaning work, and the job is full of it. The three weigh 0.0063, 0.0063 and 0.0171, so the score is 0.71 + 0.29 x 0.0126 / 0.0297 = 0.83. A third person is like the first, but values a pension, which the job does not offer. The score is 0.59 + 0.29 = 0.88, and a pension brings it to 1.0.
 
 ## Rules
 
@@ -243,7 +243,7 @@ Every weight is a starting value.
 - **Converted plug.** Sockin 2022 gives how far each part of a job moves a worker's rating of the job. On-the-job training moves the rating 0.16 and is worth 5.1 percent of pay (Maestas and others 2018), and the other parts are converted at that rate. A converted plug is used only where no study gives a percent of pay.
 - **Guess.** The percent of pay is made up. When a figure is found, replace the guess with it.
 
-The percents of all the features except Monetary and Benefits sum to 226.15, and their weights sum to 0.29, so each percent of pay weighs 0.29 / 226.15 = 0.00128. Rounded to four places, all the weights came to 1.0001, so associated prestige is rounded down. When a percent changes or a feature is added, scale those weights again, so that all the weights still sum to 1.0.
+The percents of all the features except Monetary and Benefits sum to 228.65, and their weights sum to 0.29, so each percent of pay weighs 0.29 / 228.65 = 0.00127. Rounded to four places, all the weights came to 0.9999, so associated prestige is rounded up. When a percent changes or a feature is added, scale those weights again, so that all the weights still sum to 1.0.
 
 Monetary and Benefits share 0.71. It is computed from what U.S. workers would give up for each working condition, freedom from heavy physical work included, and how many of them have it (Maestas and others 2018). Ten days of paid time off are 0.12 of it, and direct pay is the other 0.59.
 
@@ -258,7 +258,7 @@ When a person who scores 1.0 or more leaves, or a person who scores under 1.0 st
 - Nicole Maestas, Kathleen J. Mullen, David Powell, Till von Wachter and Jeffrey Wenger, "The Value of Working Conditions in the United States and Implications for the Structure of Wages." IZA Discussion Paper 11925, October 2018, Table 2A and Appendix Table 5A. The 0.71, the 0.59 and the 0.12 are computed from the two tables, with paid time off counted as money. Read in summary on 26 December 2026. https://docs.iza.org/dp11925.pdf
 - Oriana Bandiera, Iwan Barankay and Imran Rasul, "Social Incentives in the Workplace." Review of Economic Studies, volume 77, number 2, 2010, on workers who gave up pay to keep pace with friends. Read in the abstract on 26 December 2026. https://doi.org/10.1111/j.1467-937X.2009.00574.x
 - Ian Larkin, "Paying $30,000 for a Gold Star: An Empirical Investigation into the Value of Peer Recognition to Software Salespeople," on an award that carries recognition and no money. Read in search excerpts on 26 December 2026. https://img.nber.org/conferences/2011/OEs11/Larkin.pdf
-- Peter Ganong, Pascal Noel, Christina Patterson, Joseph Vavra and Alexander Weinberg, "Earnings Instability." NBER Working Paper 34227, 2025, on hourly workers and steady pay. Read in search excerpts on 26 December 2026. https://www.nber.org/papers/w34227
+- Peter Ganong, Pascal Noel, Christina Patterson, Joseph Vavra and Alexander Weinberg, "Earnings Instability." NBER Working Paper 34227, September 2025, revised July 2026, on hourly workers and steady pay. Read in search excerpts on 26 December 2026. https://www.nber.org/papers/w34227
 - Arjan Non, Ingrid Rohde, Andries de Grip and Thomas Dohmen, "Mission of the company, prosocial attitudes and job preferences: a discrete choice experiment." CRC TR 224 Discussion Paper 100, 2019, Table 4, page 30, on master's students in the Netherlands who chose between jobs that pay 1,800 to 2,200 euros a month. The percents are computed against 2,000 euros. Read in summary on 26 December 2026. https://www.wiwi.uni-bonn.de/bgsepapers/boncrc/CRCTR224_2019_100.pdf
 - Jason Sockin, "Show Me the Amenity: Are Higher-Paying Firms Better All Around?" CESifo Working Paper 9842, July 2022, Table 3, page 22, on workers' ratings of their jobs. Read in summary on 26 December 2026. https://www.ifo.de/DocDL/cesifo1_wp9842.pdf
 - Oriana Bandiera, Iwan Barankay and Imran Rasul, "Social Connections and Incentives in the Workplace: Evidence from Personnel Data." Econometrica, volume 77, number 4, 2009, pages 1047 to 1094, sections 1 and 2.1, on fruit pickers on piece rates who picked and earned 9 percent more when they were socially connected to a manager on a fixed wage. Read in summary on 26 December 2026, in the working paper of September 2007. https://discovery-pp.ucl.ac.uk/14520/1/14520.pdf
