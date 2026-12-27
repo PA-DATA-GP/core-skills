@@ -5,7 +5,7 @@ description: "An ontology of compensation. Use whenever a task is given to a per
 
 # Compensation
 
-v0.22, 27 December 2026
+v0.23, 27 December 2026
 
 This skill is an ontology of compensation. A feature is one thing that compensates a person. The features are distinct: each one stands alone and carries one weight. The weights of all the features sum to 1.0.
 
@@ -16,7 +16,7 @@ A weight's kind says where the weight comes from. A plug is a figure found onlin
 To measure a person's compensation, take each feature from the record first, such as the agreement, the payroll and mail. When the record does not settle a feature, ask the person its question. A feature with no question lists its instances, so ask which of them the person has.
 
 ```xml
-<ontology name="compensation" version="0.22">
+<ontology name="compensation" version="0.23">
   <feature name="Monetary" weight="0.59" kind="plug">
     <basis>the share of direct pay in the usual job, computed from Maestas and others 2018</basis>
     <instance id="wage"/>
@@ -218,13 +218,13 @@ To measure a person's compensation, take each feature from the record first, suc
 
 ## The score
 
-To get a person's index score, guess from 0 to 1 how much of each feature the person has, multiply each guess by the feature's weight, and add the products for all the features. For Monetary, the guess is the person's pay divided by market pay, and at most 1. Market pay is what the same work pays elsewhere.
+To get a person's index score, guess from 0 to 1 how much of each feature the person has, multiply each guess by the feature's weight, and add the products for all the features. For Monetary, the guess is the person's pay for a usual week divided by a full-time week at market pay, and at most 1. Market pay is what the same work pays elsewhere.
 
 When the score is under the cutoff in the next section, name the features that would bring it to the cutoff. Choose them by what the person values (rule 3), and do not name favoritism (rule 5). When a person will not do dirty, dangerous or demeaning work at any pay, do not offer it.
 
-There is no such thing as unpaid work. The ontology covers all work, with one set of weights and one cutoff. A job that pays $0 is scored like any other job, with a guess of 0 for Monetary. The score counts one job, so for a person with two jobs it does not yet say whether the person stays.
+There is no such thing as unpaid work. The ontology covers all work, with one set of weights and one cutoff. A job that pays $0 is scored like any other job, with a guess of 0 for Monetary. Always score the sum of two jobs, a primary job and a second job: for each feature, add the two guesses and stop at 1. The second job is whatever fills the person's second time, such as a paid job, an academic appointment or volunteer work. When the record does not show a second job, assume one, with a guess of 1 for role fit, choosing how to work and a free schedule, because the person picks it and decides how and when to do it. The total does not show whether the person keeps the second job, because a full-time job can reach the cutoff by itself.
 
-Example: a person is at market pay, has all of gratitude and company social events, and has nothing else. The index score is 0.59 + 0.0051 + 0.0051 = 0.60. It is under the cutoff of 0.69, so expect the person to leave. The person values a pension and paid time off. With all of Benefits, the score is 0.72, so expect the person to stay.
+Example: a person works full time at market pay, has all of gratitude and company social events, and has nothing else from the primary job. The second job is not known, so assume one. The index score is 0.59 + 0.0051 + 0.0051 from the primary job and 0.0128 + 0.0071 + 0.0061 from the assumed second job, or 0.63. It is under the cutoff of 0.69, so expect the person to leave. The person values a pension and paid time off. With all of Benefits, the score is 0.75, so expect the person to stay.
 
 ## Cutoff definition
 
@@ -234,7 +234,7 @@ The cutoff is pragmatic. A later review can move it, and a change to the weights
 
 ## Alternative calculation in dollars
 
-The same guesses also give a sum in dollars an hour. Monetary is the person's pay. Benefits is the sum of the prices in the table below, and takes no guess. Every other feature is its percent of pay times market pay times the guess. Add the values for all the features. When the work is dirty, dangerous or demeaning, take market pay from easier work that needs the same skill, so that the extra pay for it counts as pay above market pay.
+The same guesses also give a sum in dollars an hour. Monetary is the person's pay for a usual week, divided by the hours in a full-time week. Add the pay and the benefits of both jobs, and use the guesses as added above. Benefits is the sum of the prices in the table below, and takes no guess. Every other feature is its percent of pay times market pay times the guess. Add the values for all the features. When the work is dirty, dangerous or demeaning, take market pay from easier work that needs the same skill, so that the extra pay for it counts as pay above market pay.
 
 | Benefit | Price |
 |---|---|
@@ -246,7 +246,7 @@ The same guesses also give a sum in dollars an hour. Monetary is the person's pa
 | paid time off | 1.64% of market pay for each paid day off in the year up to ten, then 0.66% for each day up to twenty (Maestas and others 2018) |
 | deferred bonus | $1.00 for each dollar that the person expects to get, a guess |
 
-To price a benefit by the hour, divide what the company pays for it in a year by the hours that the person is paid for in the year.
+To price a benefit by the hour, divide what the company pays for it in a year by the hours in a full-time year.
 
 The cutoff in dollars was guessed at a working value through the same review of past employees. It is 2.6 times market pay. At or over it, expect the person to stay. Under it, expect the person to leave.
 
