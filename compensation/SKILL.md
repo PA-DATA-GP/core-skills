@@ -5,7 +5,7 @@ description: "An ontology of compensation. Use whenever a task is given to a per
 
 # Compensation
 
-v0.25, 27 December 2026
+v0.26, 27 December 2026
 
 This skill is an ontology of compensation. A feature is one thing that compensates a person. The features are distinct: each one stands alone and carries one weight. The weights of all the features sum to 1.0.
 
@@ -16,7 +16,7 @@ A weight's kind says where the weight comes from. A plug is a figure found onlin
 To measure a person's compensation, take each feature from the record first, such as the agreement, the payroll and mail. When the record does not settle a feature, ask the person its question. A feature with no question lists its instances, so ask which of them the person has.
 
 ```xml
-<ontology name="compensation" version="0.25">
+<ontology name="compensation" version="0.26">
   <feature name="Monetary" weight="0.59" kind="plug">
     <basis>the share of direct pay in the usual job, computed from Maestas and others 2018</basis>
     <instance id="wage"/>
@@ -222,29 +222,46 @@ To get a person's index score, guess from 0 to 1 how much of each feature the pe
 
 When the score is under the cutoff in the next section, name the features that would bring it to the cutoff. Choose them by what the person values (rule 3), and do not name favoritism (rule 5). When a person will not do dirty, dangerous or demeaning work at any pay, do not offer it.
 
-There is no such thing as unpaid work. The ontology covers all work, with one set of weights and one cutoff. A job that pays $0 is scored like any other job, with a guess of 0 for Monetary. Always score the sum of two jobs, a primary job and a second job: for each feature, add the two guesses and stop at 1. The second job is whatever fills the person's second time, such as a paid job, an academic appointment or volunteer work. When the record does not show a second job, assume one, with a guess of 1 for role fit, choosing how to work and a free schedule, because the person picks it and decides how and when to do it. The total does not show whether the person keeps the second job, because a full-time job can reach the cutoff by itself.
+There is no such thing as unpaid work. The ontology covers all work, with one set of weights and one cutoff. A job that pays $0 is scored like any other job, with a guess of 0 for Monetary.
 
-Example: a person works full time at market pay, has all of gratitude and company social events, and has nothing else from the primary job. The second job is not known, so assume one. The index score is 0.59 + 0.0051 + 0.0051 from the primary job and 0.0128 + 0.0071 + 0.0061 from the assumed second job, or 0.63. It is under the cutoff of 0.69, so expect the person to leave. The person values a pension and paid time off. With all of Benefits, the score is 0.75, so expect the person to stay.
+Assume that everybody has three jobs, one in each of three blocks:
 
-Three more examples use the same weights and the same cutoff: paid employment at Palo Alto Data Group (PADG), an academic appointment at Stanford's Workforce Lab, and volunteer work for Silicon Valley Working Blue, a political club. Each job is scored on guesses.
+- **Profession.** The work that the person does for a living, such as teaching school or engineering.
+- **Contribution to profession.** Work that adds to the person's profession, such as an academic appointment.
+- **Contribution to community.** Work for the public, such as volunteer work for a political club.
 
-| Kind of work | Primary job | Second job | Index score |
-|---|---|---|---|
-| Paid employment | PADG, one day a week at market pay: 0.29 | assumed: 0.01 | 0.30, so expect the person to leave |
-| Academic appointment | full-time: 0.65 | Workforce Lab, $0: 0.12 | 0.77, so expect the person to stay |
-| Club volunteer | full-time: 0.65 | Working Blue, $0: 0.11 | 0.76, so expect the person to stay |
+A block names the kind of work for that person, not the employer, so the same employer can stand in a different block for each person. For each block, write where the job is, or write "open" when no job is found, and date the guesses. An open block is where the person may have room for a job.
 
-One day of five counts 0.2 of Monetary and 0.2 of Benefits. The full-time job has all of Monetary, minimum block of work, no unpaid overtime, steady pay, W-2 payroll taxes covered and steady hours, and nothing else. With only an assumed second job it scores 0.68, under the cutoff. With the day at PADG as the second job, the score is 0.80, so expect the person to stay.
+Always score the sum of the three jobs: for each feature, add the three guesses and stop at 1. When the record does not show a job in the second or third block, assume one, with a guess of 1 for role fit, choosing how to work and a free schedule, because the person picks it and decides how and when to do it. A second assumed job adds nothing to the first, because those three guesses are already at 1.
+
+The total does not show which of the three jobs the person keeps, because a full-time job supplies most of it. To see whether a person is likely to leave one of the jobs, compare the guesses for that job alone with the earlier dated guesses for it.
+
+Example: a person works full time at market pay, has all of gratitude and company social events, and has nothing else from that job. The other two jobs are not known, so assume them. The index score is 0.59 + 0.0051 + 0.0051 from the full-time job and 0.0128 + 0.0071 + 0.0061 from the assumed jobs, or 0.63. It is under the cutoff of 0.69, so expect the person to leave. The person values a pension and paid time off. With all of Benefits, the score is 0.75, so expect the person to stay.
+
+Four more examples use the same weights and the same cutoff. They cover paid employment at Palo Alto Data Group (PADG), an academic appointment at Stanford's Workforce Lab, and volunteer work for Silicon Valley Working Blue, a political club. Each job is scored on guesses, and each figure is what the job adds to the total, rounded.
+
+| Kind of work | Profession | Contribution to profession | Contribution to community | Index score |
+|---|---|---|---|---|
+| Paid employment | PADG, one day a week at market pay: 0.29 | assumed: 0.01 | assumed: 0 | 0.30, so expect the person to leave |
+| Academic appointment | full-time: 0.65 | Workforce Lab, $0: 0.12 | assumed: 0 | 0.77, so expect the person to stay |
+| Club volunteer | full-time: 0.65 | assumed: 0 | Working Blue, $0: 0.12 | 0.77, so expect the person to stay |
+| All three jobs known | full-time: 0.65 | Workforce Lab, $0: 0.12 | Working Blue, $0: 0.04 | 0.82, so expect the person to stay |
+
+One day of five counts 0.2 of Monetary and 0.2 of Benefits. The full-time job has all of Monetary, minimum block of work, no unpaid overtime, steady pay, W-2 payroll taxes covered and steady hours, and nothing else. The two $0 jobs have the same guesses, so the second one adds only what the first left under 1. With two assumed jobs, the full-time job scores 0.68, under the cutoff.
 
 ## Cutoff definition
 
 The cutoff between stay and leave was guessed at a working value through a review of past employees. The review uses only past employees who held the job as their primary job, not those who held it as a second job. The working value is an index score of 0.69. At 0.69 or more, expect the person to stay. Under 0.69, expect the person to leave.
 
+The working value was set when the score counted one job. It was reviewed for three jobs on 27 December 2026, and it stays at 0.69. With the job that they left as the primary job and the other two assumed, all the past employees in the review score well under 0.69. The review does not show that 0.69 is better than a lower value, because it has no comparable group of people who stayed.
+
+A full-time job at market pay with two assumed jobs scores 0.68, and the same job with one known $0 job scores 0.77. For a person with a full-time job, the cutoff then mostly shows whether a second or third job is known, so look for one in the record before expecting the person to leave.
+
 The cutoff is pragmatic. A later review can move it, and a change to the weights calls for a new review.
 
 ## Alternative calculation in dollars
 
-The same guesses also give a sum in dollars an hour. Monetary is the person's pay for a usual week, divided by the hours in a full-time week. Add the pay and the benefits of both jobs, and use the guesses as added above. Benefits is the sum of the prices in the table below, and takes no guess. Every other feature is its percent of pay times market pay times the guess. Add the values for all the features. When the work is dirty, dangerous or demeaning, take market pay from easier work that needs the same skill, so that the extra pay for it counts as pay above market pay.
+The same guesses also give a sum in dollars an hour. Monetary is the person's pay for a usual week, divided by the hours in a full-time week. Add the pay and the benefits of all three jobs, and use the guesses as added above. Benefits is the sum of the prices in the table below, and takes no guess. Every other feature is its percent of pay times market pay times the guess. Add the values for all the features. When the work is dirty, dangerous or demeaning, take market pay from easier work that needs the same skill, so that the extra pay for it counts as pay above market pay.
 
 | Benefit | Price |
 |---|---|
@@ -258,7 +275,7 @@ The same guesses also give a sum in dollars an hour. Monetary is the person's pa
 
 To price a benefit by the hour, divide what the company pays for it in a year by the hours in a full-time year.
 
-The cutoff in dollars was guessed at a working value through the same review of past employees. It is 2.6 times market pay. At or over it, expect the person to stay. Under it, expect the person to leave.
+The cutoff in dollars was guessed at a working value through the same review of past employees. It is 2.6 times market pay, and it stays there after the review for three jobs. At or over it, expect the person to stay. Under it, expect the person to leave.
 
 ## Rules
 
