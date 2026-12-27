@@ -5,7 +5,7 @@ description: "An ontology of compensation. Use whenever a task is given to a per
 
 # Compensation
 
-v0.21, 27 December 2026
+v0.22, 27 December 2026
 
 This skill is an ontology of compensation. A feature is one thing that compensates a person. The features are distinct: each one stands alone and carries one weight. The weights of all the features sum to 1.0.
 
@@ -16,7 +16,7 @@ A weight's kind says where the weight comes from. A plug is a figure found onlin
 To measure a person's compensation, take each feature from the record first, such as the agreement, the payroll and mail. When the record does not settle a feature, ask the person its question. A feature with no question lists its instances, so ask which of them the person has.
 
 ```xml
-<ontology name="compensation" version="0.21">
+<ontology name="compensation" version="0.22">
   <feature name="Monetary" weight="0.59" kind="plug">
     <basis>the share of direct pay in the usual job, computed from Maestas and others 2018</basis>
     <instance id="wage"/>
@@ -222,7 +222,7 @@ To get a person's index score, guess from 0 to 1 how much of each feature the pe
 
 When the score is under the cutoff in the next section, name the features that would bring it to the cutoff. Choose them by what the person values (rule 3), and do not name favoritism (rule 5). When a person will not do dirty, dangerous or demeaning work at any pay, do not offer it.
 
-For unpaid work, leave Monetary and Benefits out. The full score is then 0.29, and no cutoff has been set for it.
+There is no such thing as unpaid work. The ontology covers all work, with one set of weights and one cutoff. A job that pays $0 is scored like any other job, with a guess of 0 for Monetary. The score counts one job, so for a person with two jobs it does not yet say whether the person stays.
 
 Example: a person is at market pay, has all of gratitude and company social events, and has nothing else. The index score is 0.59 + 0.0051 + 0.0051 = 0.60. It is under the cutoff of 0.69, so expect the person to leave. The person values a pension and paid time off. With all of Benefits, the score is 0.72, so expect the person to stay.
 
