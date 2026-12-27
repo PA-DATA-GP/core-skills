@@ -1,22 +1,24 @@
 ---
 name: compensation
-description: "An ontology of compensation. Use whenever a task is given to a person, or a chat asks what compensates a person or whether it is enough to retain the person. It holds the features of compensation, from monetary to gratitude, each with one weight. The weights sum to 1.0. It also holds named frames, such as volunteer and secondary employment, each a typical guess for every feature. Load it before the person is asked, and even when no one mentions pay, because a volunteer or a colleague is compensated too."
+description: "An ontology of compensation. Use whenever a task is given to a person, or a chat asks what compensates a person or whether it is enough to retain the person. It holds the features of compensation, from monetary to gratitude, each with one weight. The weights sum to 1.0. It also holds named frames, such as volunteer and secondary employment, each with its typical feature values. Load it before the person is asked, and even when no one mentions pay, because a volunteer or a colleague is compensated too."
 ---
 
 # Compensation
 
-v0.31, 27 December 2026
+v0.32, 27 December 2026
 
 This skill is an ontology of compensation. A feature is one thing that compensates a person. The features are distinct: each one stands alone and carries one weight. The weights of all the features sum to 1.0.
+
+A feature weight and a feature value are two different numbers. The feature weight belongs to the ontology: it says how much the feature counts, and it is the same for every frame. The feature value belongs to a frame: it says how much of the feature that frame has, from 0 to 1, and it differs from frame to frame. For example, Learning has one weight, 0.0051, and its value is 0.5 in the volunteer frame and 0.3 in the secondary employment frame. The index score is a third number, for a whole frame: multiply each feature value by its feature weight, and add the products.
 
 ## The ontology
 
 A weight's kind says where the weight comes from. A plug is a figure found online. A guess is made up, because no figure was found. No weight is 0. The basis gives the figure as a percent of pay, with its source. The features stand in order of weight, heaviest first. Monetary is pay. Benefits are what the company pays for besides pay, and most of them come later or when the person needs them. Company ownership is a share of the company, or a right to one, and it is not a benefit.
 
-To measure a person's compensation, take each feature from the record first, such as the agreement, the payroll and mail. When the record does not settle a feature, ask the person its question. A feature with no question lists its instances, so ask which of them the person has.
+To measure a person's feature values, look in the record first, such as the agreement, the payroll and mail. When the record does not settle the value for a feature, ask the person its question. A feature with no question lists its instances, so ask which of them the person has.
 
 ```xml
-<ontology name="compensation" version="0.31">
+<ontology name="compensation" version="0.32">
   <feature name="Monetary" weight="0.59" kind="plug">
     <basis>the share of direct pay in the usual job, computed from Maestas and others 2018</basis>
     <instance id="wage"/>
@@ -218,7 +220,7 @@ To measure a person's compensation, take each feature from the record first, suc
 
 ## Frames
 
-A frame is a named set of guesses, one for each feature, that is typical of one kind of position. A guess runs from 0, none of the feature, to 1, all of it. The name triggers the whole set, so a job called volunteer work has a guess for every feature before anything else is known. Start a job from the frame with its name, then change each guess that the record or the person settles. A frame can stand in any of the three blocks in the next section.
+A frame holds one feature value for each feature. A value runs from 0, none of the feature, to 1, all of it. A person's job is a real frame, with that person's values. The named frames below are defaults: each is named for one kind of position and holds the feature values typical of it, taken from the real frames of people who hold that position. The name triggers the whole frame, so a job called volunteer work has a value for every feature before anything else is known. Start a job from the named frame, then change each value that the record or the person settles. A frame can stand in any of the three blocks in the next section.
 
 | Feature | Primary employment | Secondary employment | Academic appointment | Volunteer |
 |---|---|---|---|---|
@@ -269,15 +271,15 @@ A frame is a named set of guesses, one for each feature, that is typical of one 
 | Unpaid leave on short notice | 0.5 | 1 | 1 | 1 |
 | **Index score of the job alone** | **0.89** | **0.25** | **0.12** | **0.11** |
 
-All the values are guesses, so improve them as more people are measured. The frames are templates from real positions: two full-time jobs, eight second jobs of a few hours a week, the $0 appointments of a university lab, and the officers of a political club. For the jobs, each value is the middle guess. Primary employment rests on two people who choose where and when they work, so remote work and free schedule are likely too high for most jobs. Learning for a volunteer is raised from 0.3 to 0.5, because learning ranks second among the reasons to volunteer across 48 studies (Chacón and others 2017). Studies also support the volunteer's guesses for respect, gratitude and attention from coworkers: respect and awards go with staying (Boezeman and Ellemers 2007; Walk and others 2019), and social contact matters more to volunteers than to employees (Pearce 1983).
+All the feature values are estimates, so improve them as more people are measured. The real frames behind the defaults are two full-time jobs, eight second jobs of a few hours a week, the $0 appointments of a university lab, and the officer jobs of a political club. In the two employment frames, each value is the middle of the values in the real frames. The primary employment frame comes from the jobs of two people who choose where and when they work, so its values for remote work and free schedule are likely too high for most jobs. The volunteer frame's value for learning is raised from 0.3 to 0.5, because learning ranks second among the reasons to volunteer across 48 studies (Chacón and others 2017). Studies also support the volunteer frame's values for respect, gratitude and attention from coworkers: respect and awards go with staying (Boezeman and Ellemers 2007; Walk and others 2019), and social contact matters more to volunteers than to employees (Pearce 1983).
 
-## The score
+## The index score
 
-To get a person's index score, guess from 0 to 1 how much of each feature the person has, multiply each guess by the feature's weight, and add the products for all the features. For Monetary, the guess is the person's pay for a usual week divided by a full-time week at market pay, and at most 1. Market pay is what the same work pays elsewhere.
+To get a person's index score, give each feature a value from 0 to 1 for how much of it the person has, multiply each value by the feature's weight, and add the products for all the features. For Monetary, the value is the person's pay for a usual week divided by a full-time week at market pay, and at most 1. Market pay is what the same work pays elsewhere.
 
-When the score is under the cutoff in the next section, name the features that would bring it to the cutoff. Choose them by what the person values (rule 3), and do not name favoritism (rule 5). When a person will not do dirty, dangerous or demeaning work at any pay, do not offer it.
+When the index score is under the cutoff in the next section, name the features that would bring it to the cutoff. Choose them by what the person wants (rule 3), and do not name favoritism (rule 5). When a person will not do dirty, dangerous or demeaning work at any pay, do not offer it.
 
-There is no such thing as unpaid work. The ontology covers all work, with one set of weights and one cutoff. A job that pays $0 is scored like any other job, with a guess of 0 for Monetary.
+There is no such thing as unpaid work. The ontology covers all work, with one set of weights and one cutoff. A job that pays $0 is scored like any other job, with a value of 0 for Monetary.
 
 Assume that everybody has three jobs, one in each of three blocks:
 
@@ -285,15 +287,15 @@ Assume that everybody has three jobs, one in each of three blocks:
 - **Contribution to profession.** Work that adds to the person's profession, such as an academic appointment.
 - **Contribution to community.** Work for the public, such as volunteer work for a political club.
 
-A block names the kind of work for that person, not the employer, so the same employer can stand in a different block for each person. For each block, write where the job is, or write "open" when no job is found, and date the guesses. An open block is where the person may have room for a job.
+A block names the kind of work for that person, not the employer, so the same employer can stand in a different block for each person. For each block, write where the job is, or write "open" when no job is found, and date the values. An open block is where the person may have room for a job.
 
-Always score the sum of the three jobs: for each feature, add the three guesses and stop at 1. When the record does not show a job in the second or third block, assume one, with a guess of 1 for role fit, choosing how to work and a free schedule, because the person picks it and decides how and when to do it. A second assumed job adds nothing to the first, because those three guesses are already at 1.
+Always score the sum of the three jobs: for each feature, add the three values and stop at 1. When the record does not show a job in the second or third block, assume one, with a value of 1 for role fit, choosing how to work and a free schedule, because the person picks it and decides how and when to do it. A second assumed job adds nothing to the first, because those three values are already at 1.
 
-The total does not show which of the three jobs the person keeps, because a full-time job supplies most of it. To see whether a person is likely to leave one of the jobs, compare the guesses for that job alone with the earlier dated guesses for it.
+The index score does not show which of the three jobs the person keeps, because a full-time job supplies most of it. To see whether a person is likely to leave one of the jobs, compare the values for that job alone with the earlier dated values for it.
 
-Example: a person works full time at market pay, has all of gratitude and company social events, and has nothing else from that job. The other two jobs are not known, so assume them. The index score is 0.59 + 0.0051 + 0.0051 from the full-time job and 0.0128 + 0.0071 + 0.0061 from the assumed jobs, or 0.63. It is under the cutoff of 0.69, so expect the person to leave. The person values a pension and paid time off. With all of Benefits, the score is 0.75, so expect the person to stay.
+Example: a person works full time at market pay, so Monetary has a value of 1. Gratitude and company social events also have a value of 1, and every other feature has a value of 0 from that job. The other two jobs are not known, so assume them. The index score is 0.59 + 0.0051 + 0.0051 from the full-time job and 0.0128 + 0.0071 + 0.0061 from the assumed jobs, or 0.63. It is under the cutoff of 0.69, so expect the person to leave. The person wants a pension and paid time off. With a value of 1 for Benefits, the index score is 0.75, so expect the person to stay.
 
-Four more examples use the same weights and the same cutoff. They cover paid employment at Palo Alto Data Group (PADG), an academic appointment at Stanford's Workforce Lab, and volunteer work for Silicon Valley Working Blue, a political club. Each job is scored on guesses, and each figure is what the job adds to the total. The figures are rounded, so a row can differ from its score by 0.01.
+Four more examples use the same weights and the same cutoff. They cover paid employment at Palo Alto Data Group (PADG), an academic appointment at Stanford's Workforce Lab, and volunteer work for Silicon Valley Working Blue, a political club. Each job's feature values are estimates, and each figure is what the job adds to the index score. The figures are rounded, so a row can differ from its score by 0.01.
 
 | Kind of work | Profession | Contribution to profession | Contribution to community | Index score |
 |---|---|---|---|---|
@@ -302,15 +304,15 @@ Four more examples use the same weights and the same cutoff. They cover paid emp
 | Club volunteer | full-time: 0.65 | assumed: 0.01 | Working Blue, $0: 0.11 | 0.77, so expect the person to stay |
 | All three jobs known | full-time: 0.65 | Workforce Lab, $0: 0.12 | Working Blue, $0: 0.05 | 0.82, so expect the person to stay |
 
-One day of five counts 0.2 of Monetary and 0.2 of Benefits. The full-time job has all of Monetary, minimum block of work, no unpaid overtime, steady pay, W-2 payroll taxes covered and steady hours, and nothing else, so it gives less than the primary employment frame. The examples use the academic appointment frame for the Workforce Lab job and the volunteer frame for the Working Blue job. The two frames share many features, so the second job adds only what the first left under 1. With two assumed jobs, the full-time job scores 0.68, under the cutoff.
+One day of five gives Monetary and Benefits a value of 0.2 each. The full-time job has a value of 1 for Monetary, minimum block of work, no unpaid overtime, steady pay, W-2 payroll taxes covered and steady hours, and a value of 0 for every other feature, so it scores less than the primary employment frame. The examples use the academic appointment frame for the Workforce Lab job and the volunteer frame for the Working Blue job. The two frames have values over 0 for many of the same features, so the second job adds only what the first left under 1. With two assumed jobs, the full-time job scores 0.68, under the cutoff.
 
 ## Cutoff definition
 
-The cutoff between stay and leave was guessed at a working value through a review of past employees. The review uses only past employees who held the job as their primary job, not those who held it as a second job. The working value is an index score of 0.69. At 0.69 or more, expect the person to stay. Under 0.69, expect the person to leave.
+The cutoff between stay and leave is an index score of 0.69. It is a working number, guessed through a review of past employees. The review uses only past employees who held the job as their primary job, not those who held it as a second job. At 0.69 or more, expect the person to stay. Under 0.69, expect the person to leave.
 
-The working value was set when the score counted one job. It was reviewed for three jobs on 27 December 2026, and it stays at 0.69. With the job that they left as the primary job and the other two assumed, all the past employees in the review score well under 0.69. The review does not show that 0.69 is better than a lower value, because it has no comparable group of people who stayed.
+The cutoff was set when the index score counted one job. It was reviewed for three jobs on 27 December 2026, and it stays at 0.69. With the job that they left as the primary job and the other two assumed, all the past employees in the review score well under 0.69. The review does not show that 0.69 is better than a lower cutoff, because it has no comparable group of people who stayed.
 
-Because no one in the review stayed, the review compares the index score with how long each person stayed. Count the months from the person's first day to the day when the job stopped being the person's primary job, and take the rank correlation of the months with the scores. It is 1 when a higher score always goes with a longer stay, and 0 when the two are unrelated. On 27 December 2026 it was 0.2 for the 12 past employees whose dates are in the record. With 12 people, chance alone gives that much about one time in four, so the score does not yet show how long a person stays.
+Because no one in the review stayed, the review compares the index score with how long each person stayed. Count the months from the person's first day to the day when the job stopped being the person's primary job, and take the rank correlation of the months with the scores. It is 1 when a higher score always goes with a longer stay, and 0 when the two are unrelated. On 27 December 2026 it was 0.2 for the 12 past employees whose dates are in the record. With 12 people, chance alone gives that much about one time in four, so the index score does not yet show how long a person stays.
 
 A bare full-time job, like the one in the examples, scores 0.68 with two assumed jobs, and 0.77 or more with one known $0 job. For a person with such a job, the cutoff then mostly shows whether a second or third job is known, so look for one in the record before expecting the person to leave. The primary employment frame scores 0.89 by itself, over the cutoff whatever the other two jobs are.
 
@@ -318,7 +320,7 @@ The cutoff is pragmatic. A later review can move it, and a change to the weights
 
 ## Alternative calculation in dollars
 
-The same guesses also give a sum in dollars an hour. Monetary is the person's pay for a usual week, divided by the hours in a full-time week. Add the pay and the benefits of all three jobs, and use the guesses as added above. Benefits is the sum of the prices in the table below, and takes no guess. Every other feature is its percent of pay times market pay times the guess. Add the values for all the features. When the work is dirty, dangerous or demeaning, take market pay from easier work that needs the same skill, so that the extra pay for it counts as pay above market pay.
+The same feature values also give a sum in dollars an hour. The dollars for Monetary are the person's pay for a usual week, divided by the hours in a full-time week. The dollars for Benefits are the sum of the prices in the table below. Neither one uses a feature value, so add the pay and the benefits of all three jobs. The dollars for every other feature are its percent of pay times market pay times its feature value, with the values of the three jobs added as above. Add the dollars for all the features. When the work is dirty, dangerous or demeaning, take market pay from easier work that needs the same skill, so that the extra pay for it counts as pay above market pay.
 
 | Benefit | Price |
 |---|---|
@@ -332,15 +334,15 @@ The same guesses also give a sum in dollars an hour. Monetary is the person's pa
 
 To price a benefit by the hour, divide what the company pays for it in a year by the hours in a full-time year.
 
-The cutoff in dollars was guessed at a working value through the same review of past employees. It is 2.6 times market pay, and it stays there after the review for three jobs. At or over it, expect the person to stay. Under it, expect the person to leave.
+The cutoff in dollars is 2.6 times market pay. It is a working number too, guessed through the same review of past employees, and it stays there after the review for three jobs. At or over it, expect the person to stay. Under it, expect the person to leave.
 
 ## Rules
 
-1. **Name the compensation before the person is asked.** For each task, say which features the person gets, who gives them and when. Learning, larger purpose and continuous novelty come from the work itself, so for those name the part of the work that brings them. The person can then weigh the task before agreeing to it. For money, name the budget that pays. When there is nothing to name, tell whoever gives the task, so that the person is not asked to work for nothing.
+1. **Name the compensation before the person is asked.** For each task, say which features the person gets, who gives them and when. Learning, larger purpose and continuous novelty come from the work itself, so for those name the part of the work that brings them. The person can then consider the task before agreeing to it. For money, name the budget that pays. When there is nothing to name, tell whoever gives the task, so that the person is not asked to work for nothing.
    - Not named: "Ask a volunteer to draft the invitation."
    - Named: "Ask a volunteer to draft the invitation. The volunteer gets access: a seat at the dinner with the speaker on May 3, which the chair has agreed to give."
 2. **Paid work is paid in money.** When whoever gives the task already pays the person for this kind of work, the feature is monetary, at the pay already agreed. Another feature can be added to the pay. None takes its place. Part of the rate can be traded for benefits, such as a health stipend or paid time off, when the person agrees to the trade.
-3. **Choose by what the person values.** The person who gets the compensation decides what it is worth (Cohen and Bradford 2005, page 76). Look in the record, such as mail and earlier chats, for what the person asked for, or accepted for an earlier task. When the record does not show it, say so. Ask again over the years, because what a person values changes: experienced teachers would pay more to keep a pension, and new teachers had no strong preference (Fuchsman and others 2020). Do not name gratitude, learning or larger purpose by default. Each repeat makes a thank-you count for less (page 74), and learning or larger purpose can be claimed for any task.
+3. **Choose by what the person wants.** The person who gets the compensation decides what it is worth (Cohen and Bradford 2005, page 76). Look in the record, such as mail and earlier chats, for what the person asked for, or accepted for an earlier task. When the record does not show it, say so. Ask again over the years, because what a person wants changes: experienced teachers would pay more to keep a pension, and new teachers had no strong preference (Fuchsman and others 2020). Do not name gratitude, learning or larger purpose by default. Each repeat makes a thank-you count for less (page 74), and learning or larger purpose can be claimed for any task.
 4. **Offer only what has been agreed.** The money, the access or the name belongs to someone, and that person agrees before it is offered. Until then the compensation is a proposal, and the person who would do the task is not told of it.
 5. **Do not offer favoritism.** The person who is passed over pays for it and did not agree to it. When a task comes with a promise to pick the person later, say that the promise is favoritism, and propose another feature. Picking a person later because that person's work was good is not favoritism.
 6. **Write down each debt.** A fair trade names the return when the task is given. A debt leaves the return open, so it takes trust (Blau 1964). Write who owes whom, for which task and since when, in the place where the task is kept. The debt stays open until it is repaid in another feature. Name an open debt before the person is given another task.
@@ -354,7 +356,7 @@ The cutoff in dollars was guessed at a working value through the same review of 
 
 ## The weights
 
-Every weight is a starting value.
+Every feature weight is a starting estimate.
 
 - **Plug.** The percent of pay that people would give up for the feature. When no study covers the feature itself, the plug comes from the closest thing that one does cover, which the basis names.
 - **Converted plug.** Sockin 2022 gives how far each part of a job moves a worker's rating of the job. On-the-job training moves the rating 0.16 and is worth 5.1 percent of pay (Maestas and others 2018), and the other parts are converted at that rate. A converted plug is used only where no study gives a percent of pay.
@@ -362,9 +364,9 @@ Every weight is a starting value.
 
 The percents of all the features except Monetary and Benefits sum to 284.15, and their weights sum to 0.29, so each percent of pay weighs 0.29 / 284.15 = 0.00102. Rounded to four places, all the weights came to 0.9995, so the five features at 1.8 percent are rounded up, and all the weights sum to 1.0. When a percent changes or a feature is added, scale those weights again, so that all the weights still sum to 1.0.
 
-Monetary and Benefits share 0.71. It is computed from what U.S. workers would give up for each working condition, freedom from heavy physical work included, and how many of them have it (Maestas and others 2018). Ten days of paid time off are 0.12 of it, and direct pay is the other 0.59.
+The feature weights of Monetary and Benefits sum to 0.71. The sum is computed from what U.S. workers would give up for each working condition, freedom from heavy physical work included, and how many of them have it (Maestas and others 2018). Ten days of paid time off are 0.12 of it, and direct pay is the other 0.59.
 
-When a person at or over the cutoff leaves, or a person under it stays, change the weights, the guesses first.
+When a person at or over the cutoff leaves, or a person under it stays, change the feature weights, first the ones whose kind is guess.
 
 ## The sources named above
 
