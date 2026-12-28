@@ -5,7 +5,7 @@ description: "An ontology of compensation. Load the skills ontology, frame, defa
 
 # Compensation
 
-v0.44, 27 December 2026
+v0.45, 27 December 2026
 
 This skill is an instance of an ontology, the ontology of compensation. It depends on four skills in PA-DATA-GP/ontology-skills, which define the concepts, so load all four. The skill ontology says what an ontology and a feature are. The skill frame says what a frame and a feature value are. The skill default-frame says what a default frame is. The skill feature-weight says what a feature weight is and how to find one.
 
@@ -18,7 +18,7 @@ A feature weight's kind says where the feature weight comes from. A plug is a fi
 To measure a person's feature values, look in the record first, such as the agreement, the payroll and mail. When the record does not settle the value for a feature, ask the person its question. A feature with no question lists its instances, so ask which of them the person has.
 
 ```xml
-<ontology name="compensation" version="0.44">
+<ontology name="compensation" version="0.45">
   <feature name="Monetary" weight="0.59" kind="plug">
     <basis>the share of direct pay in the usual job, computed from Maestas and others 2018</basis>
     <instance id="wage"/>
@@ -78,7 +78,7 @@ To measure a person's feature values, look in the record first, such as the agre
   </feature>
   <feature name="Steady pay" weight="0.0102" kind="plug">
     <basis>10% of pay, given up for pay that stays the same each month (Ganong and others 2025, revised 2026)</basis>
-    <question>Does the person's paycheck stay about the same each week, not counting variable pay?</question>
+    <question>Does the person get a steady paycheck each week?</question>
   </feature>
   <feature name="Favoritism" weight="0.0092" kind="plug">
     <basis>9% of pay, the gain of workers whose manager favored them (Bandiera and others 2009)</basis>

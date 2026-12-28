@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<frame ontology="compensation" ontology-version="0.44" name="academic appointment" kind="default" as-of="2026-12-27">
+<frame ontology="compensation" ontology-version="0.45" name="academic appointment" kind="default" as-of="2026-12-27">
   <basis>the $0 appointments of a university lab</basis>
   <feature name="Monetary" value="0"/>
   <feature name="Benefits" value="0"/>
