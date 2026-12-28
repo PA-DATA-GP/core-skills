@@ -5,7 +5,7 @@ description: "An ontology of compensation. Load the skills ontology, frame, defa
 
 # Compensation
 
-v0.38, 27 December 2026
+v0.39, 27 December 2026
 
 This skill is an instance of an ontology, the ontology of compensation. It depends on four skills in PA-DATA-GP/ontology-skills, which define the concepts, so load all four. The skill ontology says what an ontology and a feature are. The skill frame says what a frame and a feature value are. The skill default-frame says what a default frame is. The skill feature-weight says what a feature weight is and how to find one.
 
@@ -18,7 +18,7 @@ A feature weight's kind says where the feature weight comes from. A plug is a fi
 To measure a person's feature values, look in the record first, such as the agreement, the payroll and mail. When the record does not settle the value for a feature, ask the person its question. A feature with no question lists its instances, so ask which of them the person has.
 
 ```xml
-<ontology name="compensation" version="0.38">
+<ontology name="compensation" version="0.39">
   <feature name="Monetary" weight="0.59" kind="plug">
     <basis>the share of direct pay in the usual job, computed from Maestas and others 2018</basis>
     <instance id="wage"/>
@@ -220,58 +220,18 @@ To measure a person's feature values, look in the record first, such as the agre
 
 ## Frames
 
-The frames below are default frames. Each is named for one kind of position and holds the feature values typical of it, taken from the observed frames of people who hold that position. The name triggers the whole frame, so a job called volunteer work has a value for every feature before anything else is known. Start a job from the named frame, then change each value that the record or the person settles. A frame can stand in any of the three blocks in the next section.
+The frames are default frames, in the folder frame-library beside this file, with one frame in each XML file. Each is named for one kind of position and holds the feature values typical of it, taken from the observed frames of people who hold that position. The name triggers the whole frame, so a job called volunteer work has a value for every feature before anything else is known. Start a job from the named frame, then change each value that the record or the person settles. A frame can stand in any of the three blocks in the next section.
 
-| Feature | Primary employment | Secondary employment | Academic appointment | Volunteer |
-|---|---|---|---|---|
-| Monetary | 1 | 0.2 | 0 | 0 |
-| Benefits | 1 | 0 | 0 | 0 |
-| Minimum block of work | 1 | 0 | 0 | 0 |
-| Company ownership | 0 | 0 | 0 | 0 |
-| No unpaid overtime | 0.5 | 1 | 0 | 0 |
-| Avoidance of dirty, dangerous or demeaning work | 1 | 1 | 1 | 1 |
-| Job security | 0.9 | 0.4 | 0.6 | 0.6 |
-| Respect | 0.8 | 0.8 | 0.8 | 0.8 |
-| Role fit | 0.9 | 0.9 | 0.8 | 0.8 |
-| Debt/trust | 0.2 | 0.2 | 0.2 | 0.2 |
-| Attention from coworkers | 0.5 | 0.5 | 0.5 | 0.5 |
-| Steady pay | 1 | 0.1 | 0 | 0 |
-| Favoritism | 0.1 | 0.1 | 0.1 | 0.1 |
-| Associated prestige | 0.7 | 0.6 | 0.9 | 0.4 |
-| W-2 payroll taxes covered | 1 | 1 | 0 | 0 |
-| Larger purpose | 0.8 | 0.8 | 0.8 | 0.8 |
-| Choosing how to work | 0.9 | 0.9 | 0.9 | 0.7 |
-| Remote work | 1 | 0.7 | 1 | 0.5 |
-| SME support | 0.7 | 0.5 | 0.6 | 0.3 |
-| Free schedule | 1 | 0.8 | 1 | 0.7 |
-| Access | 0.7 | 0.6 | 0.8 | 0.8 |
-| Relief | 0.4 | 0.4 | 0.4 | 0.4 |
-| Continuous novelty | 0.6 | 0.6 | 0.7 | 0.5 |
-| On-call bench | 0.2 | 0.3 | 0 | 0.3 |
-| Gratitude | 0.6 | 0.7 | 0.6 | 0.5 |
-| Learning | 0.5 | 0.3 | 0.6 | 0.5 |
-| Company social events | 0.4 | 0.4 | 0.5 | 0.8 |
-| Career progression | 0.1 | 0.1 | 0.1 | 0.1 |
-| Steady hours | 1 | 0.1 | 0 | 0 |
-| SME network | 0.7 | 0.6 | 0.8 | 0.5 |
-| Customer base | 0.4 | 0.4 | 0.2 | 0.3 |
-| Weekly availability | 0.5 | 0.5 | 0.5 | 0.5 |
-| Predictability | 0.4 | 0.4 | 0.3 | 0.6 |
-| Onboarding | 0.3 | 0.3 | 0.2 | 0.2 |
-| Paid work sample | 0.1 | 0.1 | 0 | 0 |
-| Rare things | 0 | 0 | 0 | 0 |
-| Fair trade | 0.3 | 0.3 | 0.3 | 0.3 |
-| Task scoping | 0.3 | 0.4 | 0.2 | 0.6 |
-| Clear priorities | 0.4 | 0.4 | 0.3 | 0.5 |
-| Structured feedback | 0.3 | 0.4 | 0.3 | 0.2 |
-| Weekly check-ins | 0.2 | 0.4 | 0.2 | 0.2 |
-| Accountability | 0.4 | 0.4 | 0.3 | 0.5 |
-| Work tools | 0.3 | 0.3 | 0.1 | 0.1 |
-| Software licenses | 0.8 | 0.6 | 0.5 | 0.3 |
-| Unpaid leave on short notice | 0.5 | 1 | 1 | 1 |
-| **Index score of the job alone** | **0.89** | **0.25** | **0.12** | **0.11** |
+| Default frame | XML file | Index score of the job alone |
+|---|---|---|
+| primary employment | frame-library/primary-employment.xml | 0.89 |
+| secondary employment | frame-library/secondary-employment.xml | 0.25 |
+| academic appointment | frame-library/academic-appointment.xml | 0.12 |
+| volunteer | frame-library/volunteer.xml | 0.11 |
 
-All the feature values are estimates, so improve them as more people are measured. The observed frames behind the default frames are two full-time jobs, eight second jobs of a few hours a week, the $0 appointments of a university lab, and the officer jobs of a political club. In the two employment frames, each value is the middle of the values in the observed frames. The primary employment frame comes from the jobs of two people who choose where and when they work, so its values for remote work and free schedule are likely too high for most jobs. The volunteer frame's value for learning is raised from 0.3 to 0.5, because learning ranks second among the reasons to volunteer across 48 studies (Chacón and others 2017). Studies also support the volunteer frame's values for respect, gratitude and attention from coworkers: respect and awards go with staying (Boezeman and Ellemers 2007; Walk and others 2019), and social contact matters more to volunteers than to employees (Pearce 1983).
+Read only the file that the job needs. An agent that read this skill from GitHub's raw address gets the file the same way, such as https://raw.githubusercontent.com/PA-DATA-GP/core-skills/main/compensation/frame-library/volunteer.xml. The index score is computed, so compute it again when a value or a feature weight changes.
+
+All the feature values are estimates, so improve them as more people are measured. Each file says which observed frames are behind it, and gives the source beside a value that has one. Each file lists every feature, so a feature added to the ontology gets a value in all four files.
 
 ## The index score
 
@@ -368,7 +328,7 @@ The feature weights of Monetary and Benefits sum to 0.71. The sum is computed fr
 
 When a person at or over the cutoff leaves, or a person under it stays, change the feature weights, first the ones whose kind is guess.
 
-## The sources named above
+## The sources named above and in the XML files
 
 - Peter M. Blau, Exchange and Power in Social Life. Wiley, 1964, pages 88 to 97, on the return that is set in advance and the favor that is not. Read in summary on 26 December 2026, in the excerpt at https://www.d.umn.edu/cla/faculty/jhamlin/4111/Exchange/BlauReading.html
 - Allan R. Cohen and David L. Bradford, "The Influence Model: Using Reciprocity and Exchange to Get What You Need." Journal of Organizational Excellence, Winter 2005. Its list on page 70 is the closest published one found. It covers what people trade for help from those who do not answer to them. Read in summary on 26 December 2026. https://depts.washington.edu/edgh/namibia-lio/files/influence_article_j_org_excellence.pdf
