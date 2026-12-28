@@ -1,24 +1,24 @@
 ---
 name: compensation
-description: "An ontology of compensation. Load the skills ontology and frame, in PA-DATA-GP/ontology-skills, with it. Use whenever a task is given to a person, or a chat asks what compensates a person or whether it is enough to retain the person. It holds the features of compensation, from monetary to gratitude, each with one weight. The weights sum to 1.0. It also holds named frames, such as volunteer and secondary employment, each with its typical feature values. Load it before the person is asked, and even when no one mentions pay, because a volunteer or a colleague is compensated too."
+description: "An ontology of compensation. Load the skills ontology, frame and feature-weight, in PA-DATA-GP/ontology-skills, with it. Use whenever a task is given to a person, or a chat asks what compensates a person or whether it is enough to retain the person. It holds the features of compensation, from monetary to gratitude, each with one feature weight. The feature weights sum to 1.0. It also holds named frames, such as volunteer and secondary employment, each with its typical feature values. Load it before the person is asked, and even when no one mentions pay, because a volunteer or a colleague is compensated too."
 ---
 
 # Compensation
 
-v0.35, 27 December 2026
+v0.36, 27 December 2026
 
-This skill is an instance of an ontology, the ontology of compensation. It depends on two skills in PA-DATA-GP/ontology-skills, which define the concepts, so load both. The skill ontology says what an ontology and a feature weight are. The skill frame says what a frame and a feature value are.
+This skill is an instance of an ontology, the ontology of compensation. It depends on three skills in PA-DATA-GP/ontology-skills, which define the concepts, so load all three. The skill ontology says what an ontology is. The skill frame says what a frame and a feature value are. The skill feature-weight says what a feature weight is and how to find one.
 
-The features here are the things that compensate a person. They are distinct, and their weights sum to 1.0. A feature value here runs from 0, none of the feature, to 1, all of it.
+The features here are the things that compensate a person. They are distinct, and their feature weights sum to 1.0. A feature value here runs from 0, none of the feature, to 1, all of it.
 
 ## The ontology
 
-A weight's kind says where the weight comes from. A plug is a figure found online. A guess is made up, because no figure was found. No weight is 0. The basis gives the figure as a percent of pay, with its source. The features stand in order of weight, heaviest first. Monetary is pay. Benefits are what the company pays for besides pay, and most of them come later or when the person needs them. Company ownership is a share of the company, or a right to one, and it is not a benefit.
+A feature weight's kind says where the feature weight comes from. A plug is a figure found online. A guess is made up, because no figure was found. No feature weight is 0. The basis gives the figure as a percent of pay, with its source. The features stand in order of feature weight, heaviest first. Monetary is pay. Benefits are what the company pays for besides pay, and most of them come later or when the person needs them. Company ownership is a share of the company, or a right to one, and it is not a benefit.
 
 To measure a person's feature values, look in the record first, such as the agreement, the payroll and mail. When the record does not settle the value for a feature, ask the person its question. A feature with no question lists its instances, so ask which of them the person has.
 
 ```xml
-<ontology name="compensation" version="0.35">
+<ontology name="compensation" version="0.36">
   <feature name="Monetary" weight="0.59" kind="plug">
     <basis>the share of direct pay in the usual job, computed from Maestas and others 2018</basis>
     <instance id="wage"/>
@@ -275,11 +275,11 @@ All the feature values are estimates, so improve them as more people are measure
 
 ## The index score
 
-To get a person's index score, give each feature a value from 0 to 1 for how much of it the person has, multiply each value by the feature's weight, and add the products for all the features. For Monetary, the value is the person's pay for a usual week divided by a full-time week at market pay, and at most 1. Market pay is what the same work pays elsewhere.
+To get a person's index score, give each feature a value from 0 to 1 for how much of it the person has, multiply each value by the feature weight, and add the products for all the features. For Monetary, the value is the person's pay for a usual week divided by a full-time week at market pay, and at most 1. Market pay is what the same work pays elsewhere.
 
 When the index score is under the cutoff in the next section, name the features that would bring it to the cutoff. Choose them by what the person wants (rule 3), and do not name favoritism (rule 5). When a person will not do dirty, dangerous or demeaning work at any pay, do not offer it.
 
-There is no such thing as unpaid work. The ontology covers all work, with one set of weights and one cutoff. A job that pays $0 is scored like any other job, with a value of 0 for Monetary.
+There is no such thing as unpaid work. The ontology covers all work, with one set of feature weights and one cutoff. A job that pays $0 is scored like any other job, with a value of 0 for Monetary.
 
 Assume that everybody has three jobs, one in each of three blocks:
 
@@ -295,7 +295,7 @@ The index score does not show which of the three jobs the person keeps, because 
 
 Example: a person works full time at market pay, so Monetary has a value of 1. Gratitude and company social events also have a value of 1, and every other feature has a value of 0 from that job. The other two jobs are not known, so assume them. The index score is 0.59 + 0.0051 + 0.0051 from the full-time job and 0.0128 + 0.0071 + 0.0061 from the assumed jobs, or 0.63. It is under the cutoff of 0.69, so expect the person to leave. The person wants a pension and paid time off. With a value of 1 for Benefits, the index score is 0.75, so expect the person to stay.
 
-Four more examples use the same weights and the same cutoff. They cover paid employment at Palo Alto Data Group (PADG), an academic appointment at Stanford's Workforce Lab, and volunteer work for Silicon Valley Working Blue, a political club. Each job's feature values are estimates, and each figure is what the job adds to the index score. The figures are rounded, so a row can differ from its score by 0.01.
+Four more examples use the same feature weights and the same cutoff. They cover paid employment at Palo Alto Data Group (PADG), an academic appointment at Stanford's Workforce Lab, and volunteer work for Silicon Valley Working Blue, a political club. Each job's feature values are estimates, and each figure is what the job adds to the index score. The figures are rounded, so a row can differ from its score by 0.01.
 
 | Kind of work | Profession | Contribution to profession | Contribution to community | Index score |
 |---|---|---|---|---|
@@ -316,7 +316,7 @@ Because no one in the review stayed, the review compares the index score with ho
 
 A bare full-time job, like the one in the examples, scores 0.68 with two assumed jobs, and 0.77 or more with one known $0 job. For a person with such a job, the cutoff then mostly shows whether a second or third job is known, so look for one in the record before expecting the person to leave. The primary employment frame scores 0.89 by itself, over the cutoff whatever the other two jobs are.
 
-The cutoff is pragmatic. A later review can move it, and a change to the weights calls for a new review.
+The cutoff is pragmatic. A later review can move it, and a change to the feature weights calls for a new review.
 
 ## Alternative calculation in dollars
 
@@ -354,7 +354,7 @@ The cutoff in dollars is 2.6 times market pay. It is a working number too, guess
    - **The person works alone.** A person who hears only from whoever gives the tasks has no team to stay with. Add attention from coworkers or company social events.
    - **There is no next step.** With one rate for everyone, a person who has mastered the work has nowhere to go. Add career progression.
 
-## The weights
+## The feature weights
 
 Every feature weight is a starting estimate.
 
@@ -362,7 +362,7 @@ Every feature weight is a starting estimate.
 - **Converted plug.** Sockin 2022 gives how far each part of a job moves a worker's rating of the job. On-the-job training moves the rating 0.16 and is worth 5.1 percent of pay (Maestas and others 2018), and the other parts are converted at that rate. A converted plug is used only where no study gives a percent of pay.
 - **Guess.** The percent of pay is made up. When a figure is found, replace the guess with it.
 
-The percents of all the features except Monetary and Benefits sum to 284.15, and their weights sum to 0.29, so each percent of pay weighs 0.29 / 284.15 = 0.00102. Rounded to four places, all the weights came to 0.9995, so the five features at 1.8 percent are rounded up, and all the weights sum to 1.0. When a percent changes or a feature is added, scale those weights again, so that all the weights still sum to 1.0.
+The percents of all the features except Monetary and Benefits sum to 284.15, and their feature weights sum to 0.29, so each percent of pay weighs 0.29 / 284.15 = 0.00102. Rounded to four places, all the feature weights came to 0.9995, so the five features at 1.8 percent are rounded up, and all the feature weights sum to 1.0. When a percent changes or a feature is added, scale those feature weights again, so that all the feature weights still sum to 1.0.
 
 The feature weights of Monetary and Benefits sum to 0.71. The sum is computed from what U.S. workers would give up for each working condition, freedom from heavy physical work included, and how many of them have it (Maestas and others 2018). Ten days of paid time off are 0.12 of it, and direct pay is the other 0.59.
 

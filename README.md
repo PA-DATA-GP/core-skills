@@ -24,4 +24,4 @@ Agent skills that hold in every chat, whatever the work: how the agent reads a p
 - skill-writing: the rules for writing a skill that Anthropic's skill-creator skill does not give, each marked by its kind of source.
 - skill-management: where a skill's one home is, how an agent reads it, the one local clone on a computer and the hook that refreshes it.
 - place-concrete: concrete is placed, not poured.
-- compensation: an ontology of compensation, for giving a task to a person: its features, from monetary to gratitude, each carry one weight, and the weights sum to 1.0.
+- compensation: an ontology of compensation, for giving a task to a person: its features, from monetary to gratitude, each carry one feature weight, and the feature weights sum to 1.0.
