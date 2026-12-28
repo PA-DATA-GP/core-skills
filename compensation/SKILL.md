@@ -5,7 +5,7 @@ description: "An ontology of compensation. Load the skills ontology, frame, defa
 
 # Compensation
 
-v0.39, 27 December 2026
+v0.40, 27 December 2026
 
 This skill is an instance of an ontology, the ontology of compensation. It depends on four skills in PA-DATA-GP/ontology-skills, which define the concepts, so load all four. The skill ontology says what an ontology and a feature are. The skill frame says what a frame and a feature value are. The skill default-frame says what a default frame is. The skill feature-weight says what a feature weight is and how to find one.
 
@@ -18,7 +18,7 @@ A feature weight's kind says where the feature weight comes from. A plug is a fi
 To measure a person's feature values, look in the record first, such as the agreement, the payroll and mail. When the record does not settle the value for a feature, ask the person its question. A feature with no question lists its instances, so ask which of them the person has.
 
 ```xml
-<ontology name="compensation" version="0.39">
+<ontology name="compensation" version="0.40">
   <feature name="Monetary" weight="0.59" kind="plug">
     <basis>the share of direct pay in the usual job, computed from Maestas and others 2018</basis>
     <instance id="wage"/>
@@ -359,3 +359,7 @@ When a person at or over the cutoff leaves, or a person under it stays, change t
 - Edwin J. Boezeman and Naomi Ellemers, "Volunteering for Charity: Pride, Respect, and the Commitment of Volunteers." Journal of Applied Psychology, volume 92, number 3, 2007, pages 771 to 785, on fundraising volunteers, among whom respect went with the intent to remain. Read in the abstract on 27 December 2026. https://doi.org/10.1037/0021-9010.92.3.771
 - Marlene Walk, Ruodan Zhang and Laura C. Littlepage, "'Don't You Want to Stay?' The Impact of Training and Recognition as Human Resource Practices on Volunteer Turnover." Nonprofit Management and Leadership, 2019, on the volunteers of one scouting council in Indiana, where those who got a discretionary award were 34 percent less likely to leave. Read in summary on 27 December 2026. https://doi.org/10.1002/nml.21344
 - Jone L. Pearce, "Job Attitude and Motivation Differences Between Volunteers and Employees From Comparable Organizations." Journal of Applied Psychology, volume 68, number 4, 1983, pages 646 to 652, on volunteers' higher social and service motivation and lower intent to leave. Read in summary on 27 December 2026. https://escholarship.org/uc/item/3kp8859s
+
+One published ontology of compensation was found after this one was made. No feature or feature weight here comes from it:
+
+- Boris Villazón-Terrazas, Jaime Ramírez and Asunción Gómez-Pérez, Human Resources Management Ontology. Ontology Engineering Group, Universidad Politécnica de Madrid, files dated 2008 and 2012. It describes job postings and CVs in 13 modules. One is a Compensation Ontology with two concepts, Salary and Currency, and the authors also give it a bonus and job benefits such as medical insurance. It overlaps this ontology on Monetary and, in part, on Benefits, and it has no feature weights. A second module, on labor rules, has the length of a contract and the hours a week, which are close to Job security and Minimum block of work. Neither download holds the file of the Compensation Ontology, so it could not be tested. The RDF files of the other 12 modules load. Read in summary on 27 December 2026, with excerpts of the authors' 2011 paper, https://doi.org/10.1016/j.eswa.2011.04.125. https://oeg.fi.upm.es/index.php/en/ontologies/99-hrmontology/index.html
