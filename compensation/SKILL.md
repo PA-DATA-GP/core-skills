@@ -5,7 +5,7 @@ description: "An ontology of compensation. Load the skills ontology, frame, defa
 
 # Compensation
 
-v0.42, 27 December 2026
+v0.43, 27 December 2026
 
 This skill is an instance of an ontology, the ontology of compensation. It depends on four skills in PA-DATA-GP/ontology-skills, which define the concepts, so load all four. The skill ontology says what an ontology and a feature are. The skill frame says what a frame and a feature value are. The skill default-frame says what a default frame is. The skill feature-weight says what a feature weight is and how to find one.
 
@@ -13,12 +13,12 @@ The features here are the things that compensate a person. They are distinct, an
 
 ## The ontology
 
-A feature weight's kind says where the feature weight comes from. A plug is a figure found online. A guess is made up, because no figure was found. No feature weight is 0. The basis gives the figure as a percent of pay, with its source. The features stand in order of feature weight, heaviest first. Monetary is pay. Benefits are what the company pays for besides pay, and most of them come later or when the person needs them. Company ownership is a share of the company, or a right to one, and it is not a benefit. Variable pay is a commission, a performance bonus or profit sharing. It does not include overtime pay, which the feature No unpaid overtime covers. Other insurance is dental, vision, life or disability insurance, kept as one item because each is small alone.
+A feature weight's kind says where the feature weight comes from. A plug is a figure found online. A guess is made up, because no figure was found. No feature weight is 0. The basis gives the figure as a percent of pay, with its source. The features stand in order of feature weight, heaviest first. Monetary is pay. Benefits are what the company pays for besides pay, and most of them come later or when the person needs them. Company ownership is a share of the company, or a right to one, and it is not a benefit. Variable pay is a commission, a performance bonus or profit sharing. Overtime pay is not variable pay, because it pays for more hours and not for results. It is not the feature No unpaid overtime either: being allowed to work overtime for pay is different from not being forced to work overtime without pay. Other insurance is dental, vision, life or disability insurance, kept as one item because each is small alone.
 
 To measure a person's feature values, look in the record first, such as the agreement, the payroll and mail. When the record does not settle the value for a feature, ask the person its question. A feature with no question lists its instances, so ask which of them the person has.
 
 ```xml
-<ontology name="compensation" version="0.42">
+<ontology name="compensation" version="0.43">
   <feature name="Monetary" weight="0.59" kind="plug">
     <basis>the share of direct pay in the usual job, computed from Maestas and others 2018</basis>
     <instance id="wage"/>
@@ -26,6 +26,7 @@ To measure a person's feature values, look in the record first, such as the agre
     <instance id="fee"/>
     <instance id="stipend"/>
     <instance id="variable pay"/>
+    <instance id="overtime pay"/>
   </feature>
   <feature name="Benefits" weight="0.12" kind="plug">
     <basis>the share of ten days of paid time off in the usual job, 16% of pay, computed from Maestas and others 2018</basis>
