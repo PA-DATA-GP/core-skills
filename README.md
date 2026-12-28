@@ -25,3 +25,4 @@ Agent skills that hold in every chat, whatever the work: how the agent reads a p
 - skill-management: where a skill's one home is, how an agent reads it, the one local clone on a computer and the hook that refreshes it.
 - place-concrete: concrete is placed, not poured.
 - compensation: an ontology of compensation, for giving a task to a person: its features, from monetary to gratitude, each carry one feature weight, and the feature weights sum to 1.0.
+- button-press-ontology: every action that the agent needs from the user, such as pressing a button, said as component, action, resource: on the desktop, press the Allow button, so that it gives permission to access the website.
