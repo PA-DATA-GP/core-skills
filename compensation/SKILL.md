@@ -5,7 +5,7 @@ description: "An ontology of compensation. Load the skills ontology, frame and f
 
 # Compensation
 
-v0.36, 27 December 2026
+v0.37, 27 December 2026
 
 This skill is an instance of an ontology, the ontology of compensation. It depends on three skills in PA-DATA-GP/ontology-skills, which define the concepts, so load all three. The skill ontology says what an ontology is. The skill frame says what a frame and a feature value are. The skill feature-weight says what a feature weight is and how to find one.
 
@@ -18,7 +18,7 @@ A feature weight's kind says where the feature weight comes from. A plug is a fi
 To measure a person's feature values, look in the record first, such as the agreement, the payroll and mail. When the record does not settle the value for a feature, ask the person its question. A feature with no question lists its instances, so ask which of them the person has.
 
 ```xml
-<ontology name="compensation" version="0.36">
+<ontology name="compensation" version="0.37">
   <feature name="Monetary" weight="0.59" kind="plug">
     <basis>the share of direct pay in the usual job, computed from Maestas and others 2018</basis>
     <instance id="wage"/>
@@ -220,7 +220,7 @@ To measure a person's feature values, look in the record first, such as the agre
 
 ## Frames
 
-The frames below are defaults. Each is named for one kind of position and holds the feature values typical of it, taken from the real frames of people who hold that position. The name triggers the whole frame, so a job called volunteer work has a value for every feature before anything else is known. Start a job from the named frame, then change each value that the record or the person settles. A frame can stand in any of the three blocks in the next section.
+The frames below are known frames. Each is named for one kind of position and holds the feature values typical of it, taken from the observed frames of people who hold that position. The name triggers the whole frame, so a job called volunteer work has a value for every feature before anything else is known. Start a job from the named frame, then change each value that the record or the person settles. A frame can stand in any of the three blocks in the next section.
 
 | Feature | Primary employment | Secondary employment | Academic appointment | Volunteer |
 |---|---|---|---|---|
@@ -271,7 +271,7 @@ The frames below are defaults. Each is named for one kind of position and holds 
 | Unpaid leave on short notice | 0.5 | 1 | 1 | 1 |
 | **Index score of the job alone** | **0.89** | **0.25** | **0.12** | **0.11** |
 
-All the feature values are estimates, so improve them as more people are measured. The real frames behind the defaults are two full-time jobs, eight second jobs of a few hours a week, the $0 appointments of a university lab, and the officer jobs of a political club. In the two employment frames, each value is the middle of the values in the real frames. The primary employment frame comes from the jobs of two people who choose where and when they work, so its values for remote work and free schedule are likely too high for most jobs. The volunteer frame's value for learning is raised from 0.3 to 0.5, because learning ranks second among the reasons to volunteer across 48 studies (Chacón and others 2017). Studies also support the volunteer frame's values for respect, gratitude and attention from coworkers: respect and awards go with staying (Boezeman and Ellemers 2007; Walk and others 2019), and social contact matters more to volunteers than to employees (Pearce 1983).
+All the feature values are estimates, so improve them as more people are measured. The observed frames behind the known frames are two full-time jobs, eight second jobs of a few hours a week, the $0 appointments of a university lab, and the officer jobs of a political club. In the two employment frames, each value is the middle of the values in the observed frames. The primary employment frame comes from the jobs of two people who choose where and when they work, so its values for remote work and free schedule are likely too high for most jobs. The volunteer frame's value for learning is raised from 0.3 to 0.5, because learning ranks second among the reasons to volunteer across 48 studies (Chacón and others 2017). Studies also support the volunteer frame's values for respect, gratitude and attention from coworkers: respect and awards go with staying (Boezeman and Ellemers 2007; Walk and others 2019), and social contact matters more to volunteers than to employees (Pearce 1983).
 
 ## The index score
 
