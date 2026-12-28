@@ -5,7 +5,7 @@ description: "An ontology of compensation. Load the skills ontology, frame, defa
 
 # Compensation
 
-v0.41, 27 December 2026
+v0.42, 27 December 2026
 
 This skill is an instance of an ontology, the ontology of compensation. It depends on four skills in PA-DATA-GP/ontology-skills, which define the concepts, so load all four. The skill ontology says what an ontology and a feature are. The skill frame says what a frame and a feature value are. The skill default-frame says what a default frame is. The skill feature-weight says what a feature weight is and how to find one.
 
@@ -13,27 +13,30 @@ The features here are the things that compensate a person. They are distinct, an
 
 ## The ontology
 
-A feature weight's kind says where the feature weight comes from. A plug is a figure found online. A guess is made up, because no figure was found. No feature weight is 0. The basis gives the figure as a percent of pay, with its source. The features stand in order of feature weight, heaviest first. Monetary is pay. Benefits are what the company pays for besides pay, and most of them come later or when the person needs them. Company ownership is a share of the company, or a right to one, and it is not a benefit.
+A feature weight's kind says where the feature weight comes from. A plug is a figure found online. A guess is made up, because no figure was found. No feature weight is 0. The basis gives the figure as a percent of pay, with its source. The features stand in order of feature weight, heaviest first. Monetary is pay. Benefits are what the company pays for besides pay, and most of them come later or when the person needs them. Company ownership is a share of the company, or a right to one, and it is not a benefit. Variable pay is a commission, a performance bonus or profit sharing. It does not include overtime pay, which the feature No unpaid overtime covers. Other insurance is dental, vision, life or disability insurance, kept as one item because each is small alone.
 
 To measure a person's feature values, look in the record first, such as the agreement, the payroll and mail. When the record does not settle the value for a feature, ask the person its question. A feature with no question lists its instances, so ask which of them the person has.
 
 ```xml
-<ontology name="compensation" version="0.41">
+<ontology name="compensation" version="0.42">
   <feature name="Monetary" weight="0.59" kind="plug">
     <basis>the share of direct pay in the usual job, computed from Maestas and others 2018</basis>
     <instance id="wage"/>
     <instance id="salary"/>
     <instance id="fee"/>
     <instance id="stipend"/>
+    <instance id="variable pay"/>
   </feature>
   <feature name="Benefits" weight="0.12" kind="plug">
     <basis>the share of ten days of paid time off in the usual job, 16% of pay, computed from Maestas and others 2018</basis>
     <instance id="paid time off"/>
     <instance id="health insurance"/>
+    <instance id="other insurance"/>
     <instance id="health stipend"/>
     <instance id="pension"/>
     <instance id="retirement contribution"/>
     <instance id="deferred bonus"/>
+    <instance id="tuition reimbursement"/>
   </feature>
   <feature name="Minimum block of work" weight="0.0260" kind="plug">
     <basis>25.5% of pay, for a guarantee of at least 100 days of work a year (Dhingra and Machin 2020)</basis>
@@ -235,7 +238,7 @@ All the feature values are estimates, so improve them as more people are measure
 
 ## The index score
 
-To get a person's index score, give each feature a value from 0 to 1 for how much of it the person has, multiply each value by the feature weight, and add the products for all the features. For Monetary, the value is the person's pay for a usual week divided by a full-time week at market pay, and at most 1. Market pay is what the same work pays elsewhere.
+To get a person's index score, give each feature a value from 0 to 1 for how much of it the person has, multiply each value by the feature weight, and add the products for all the features. For Monetary, the value is the person's pay for a usual week divided by a full-time week at market pay, and at most 1. Market pay is what the same work pays elsewhere. Variable pay counts in the usual week at its weekly average.
 
 When the index score is under the cutoff in the next section, name the features that would bring it to the cutoff. Choose them by what the person wants (rule 3), and do not name favoritism (rule 5). When a person will not do dirty, dangerous or demeaning work at any pay, do not offer it.
 
@@ -285,12 +288,14 @@ The same feature values also give a sum in dollars an hour. The dollars for Mone
 | Benefit | Price |
 |---|---|
 | health insurance | $0.97 for each dollar that the company pays (Johnston 2025) |
+| other insurance | $0.97 for each dollar that the company pays, the price of health insurance, because no study found covers it |
 | health stipend | $1.00 for each dollar, when the person's pay does not already include it |
 | retirement contribution | $1.04 for each dollar that the company pays (Johnston 2025) |
 | access to a 401(k) with no match | 4.4% of market pay (Cole and Taska 2023) |
 | pension | $0.60 for each dollar that the company pays (Johnston 2025) |
 | paid time off | 1.64% of market pay for each paid day off in the year up to ten, then 0.66% for each day up to twenty (Maestas and others 2018) |
 | deferred bonus | $1.00 for each dollar that the person expects to get, a guess |
+| tuition reimbursement | $1.00 for each dollar that the person expects to get, a guess |
 
 To price a benefit by the hour, divide what the company pays for it in a year by the hours in a full-time year.
 
